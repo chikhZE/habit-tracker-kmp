@@ -27,6 +27,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.zineddine.habittracker.homeScreen.ui.HomeScreen
 import com.zineddine.habittracker.mainStructure.ui.HabitTrackerTheme
 import com.zineddine.habittracker.mainStructure.ui.NavBottom
 import org.jetbrains.compose.resources.painterResource
@@ -66,7 +67,9 @@ fun MobileApp() {
             startDestination = "home_screen"
         ) {
             composable("home_screen") {
-                Text("hello")
+                HomeScreen(
+                    Modifier.padding(innerPadding)
+                )
             }
             composable("statistics_screen") {
                 Text("statistics_screen")
