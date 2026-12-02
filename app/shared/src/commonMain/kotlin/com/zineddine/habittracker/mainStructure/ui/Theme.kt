@@ -35,9 +35,9 @@ private val LightColors = lightColorScheme(
 )
 
 private val DarkColors = darkColorScheme(
-    primary = DarkPrimaryColor,
+    primary = PrimaryColor,
     onPrimary = Color(0xFF102542),
-    secondary = DarkSecondColor,
+    secondary = SecondColor,
     onSecondary = Color(0xFF1D3354),
     background = DarkBackground,
     surface = DarkSurface,

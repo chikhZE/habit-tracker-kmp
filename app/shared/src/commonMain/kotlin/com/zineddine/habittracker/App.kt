@@ -68,7 +68,8 @@ fun MobileApp() {
             composable("home_screen") {
                 Text("hello")
             }
-            /*composable("statistics_screen") {
+            composable("statistics_screen") {
+                Text("statistics_screen")
 
             }
             composable("add_screen") {
@@ -78,8 +79,9 @@ fun MobileApp() {
                 )*/
             }
             composable("settings_screen") {
+                Text("settings_screen")
 
-            }*/
+            }
         }
     }
 }

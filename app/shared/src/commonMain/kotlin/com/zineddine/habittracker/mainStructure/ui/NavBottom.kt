@@ -13,7 +13,11 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import dev.seyfarth.tablericons.TablerIcons
+import dev.seyfarth.tablericons.outlined.ChartColumn
 import dev.seyfarth.tablericons.outlined.Home
+import dev.seyfarth.tablericons.outlined.Plus
+import dev.seyfarth.tablericons.outlined.Settings
+import org.jetbrains.compose.resources.stringResource
 
 
 @Composable
@@ -37,19 +41,25 @@ fun NavBottom(
             },
 
             icon = { Icon(TablerIcons.Outlined.Home, contentDescription = null, tint = Color.White) },
-            label = { Text(text = "stringResource(R.string.home)", color = Color.White) },
+            label = { Text(text = "Home", color = Color.White) },
             colors = NavigationBarItemDefaults.colors(
                 indicatorColor = MaterialTheme.colorScheme.secondary,
             )
         )
-        /*NavigationBarItem(
-            selected = false,
-            onClick = {  },
+        NavigationBarItem(
+            selected = currentRoute == "statistics_screen",
+            onClick = {
+                if(currentRoute != "statistics_screen") {
+                    navController.navigate("statistics_screen"){
+                        popUpTo("home_screen") {inclusive = false}
+                    }
+                }
+            },
 
-            icon = { Icon(Icons.Filled.StackedLineChart, contentDescription = null, tint = Color.White) },
-            label = { Text(text = stringResource(R.string.statistics), color = Color.White) },
+            icon = { Icon(TablerIcons.Outlined.ChartColumn, contentDescription = null, tint = Color.White) },
+            label = { Text(text = "hello", color = Color.White) },
             colors = NavigationBarItemDefaults.colors(
-                indicatorColor = SecondColor
+                indicatorColor = MaterialTheme.colorScheme.secondary,
             )
         )
         NavigationBarItem(
@@ -65,21 +75,27 @@ fun NavBottom(
 
             },
 
-            icon = { Icon(Icons.Filled.Add, contentDescription = null, tint = Color.White) },
-            label = { Text(text = stringResource(R.string.add), color = Color.White) },
+            icon = { Icon(TablerIcons.Outlined.Plus, contentDescription = null, tint = Color.White) },
+            label = { Text(text = "add", color = Color.White) },
             colors = NavigationBarItemDefaults.colors(
-                indicatorColor = SecondColor
+                indicatorColor = MaterialTheme.colorScheme.secondary,
             )
         )
         NavigationBarItem(
-            selected = false,
-            onClick = {  },
+            selected = currentRoute == "settings_screen",
+            onClick = {
+                if(currentRoute != "settings_screen") {
+                    navController.navigate("settings_screen"){
+                        popUpTo("home_screen") {inclusive = false}
+                    }
+                }
+            },
 
-            icon = { Icon(Icons.Filled.Settings, contentDescription = null, tint = Color.White) },
-            label = { Text(text = stringResource(R.string.settings), color = Color.White) },
+            icon = { Icon(TablerIcons.Outlined.Settings, contentDescription = null, tint = Color.White) },
+            label = { Text(text = "Settings", color = Color.White) },
             colors = NavigationBarItemDefaults.colors(
-                indicatorColor = SecondColor
+                indicatorColor = MaterialTheme.colorScheme.secondary,
             )
-        )*/
+        )
     }
 }
