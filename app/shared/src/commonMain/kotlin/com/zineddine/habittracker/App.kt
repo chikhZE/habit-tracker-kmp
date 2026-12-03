@@ -31,6 +31,8 @@ import com.zineddine.habittracker.addScreen.ui.AddScreen
 import com.zineddine.habittracker.homeScreen.ui.HomeScreen
 import com.zineddine.habittracker.mainStructure.ui.HabitTrackerTheme
 import com.zineddine.habittracker.mainStructure.ui.NavBottom
+import com.zineddine.habittracker.statisticsScreen.ui.StatisticsScreen
+import com.zineddine.habittracker.statisticsScreen.ui.StatisticsUiState
 import org.jetbrains.compose.resources.painterResource
 
 import habittracker.app.shared.generated.resources.Res
@@ -73,7 +75,10 @@ fun MobileApp() {
                 )
             }
             composable("statistics_screen") {
-                Text("statistics_screen")
+                StatisticsScreen(
+                    Modifier.padding(innerPadding),
+                    uiState = StatisticsUiState()
+                )
 
             }
             composable("add_screen") {
