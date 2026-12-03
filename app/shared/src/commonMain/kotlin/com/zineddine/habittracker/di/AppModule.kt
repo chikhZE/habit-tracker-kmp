@@ -1,0 +1,13 @@
+package com.zineddine.habittracker.di
+
+import com.zineddine.habittracker.addScreen.ui.AddViewModel
+import com.zineddine.habittracker.homeScreen.ui.HomeViewModel
+import com.zineddine.habittracker.mainStructure.data.HabitRepo
+import org.koin.core.module.dsl.viewModel
+import org.koin.dsl.module
+
+val sharedModule = module {
+    single { HabitRepo(get()) }
+    viewModel { HomeViewModel(get()) }
+    viewModel { AddViewModel(get()) }
+}

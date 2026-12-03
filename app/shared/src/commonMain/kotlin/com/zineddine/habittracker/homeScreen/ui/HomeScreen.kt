@@ -26,7 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import org.koin.compose.viewmodel.koinViewModel
 import com.zineddine.habittracker.mainStructure.data.getColorFromNum
 import com.zineddine.habittracker.mainStructure.data.habitIcons
 import dev.seyfarth.tablericons.TablerIcons
@@ -36,7 +36,7 @@ import dev.seyfarth.tablericons.outlined.Trash
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
-    viewModel: HomeViewModel = viewModel<HomeViewModel>()
+    viewModel: HomeViewModel = koinViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
     Column(

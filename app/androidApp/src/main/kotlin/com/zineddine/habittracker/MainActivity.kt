@@ -6,19 +6,19 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import com.zineddine.habittracker.mainStructure.data.HabitRepo
-import com.zineddine.habittracker.mainStructure.data.HabitRepoProvider
-import com.zineddine.habittracker.mainStructure.data.getHabitDatabase
+import com.zineddine.habittracker.di.platformModule
+import com.zineddine.habittracker.di.sharedModule
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.startKoin
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
-        HabitRepoProvider.initialize {
-            val builder = getAndroidDatabaseBuilder(applicationContext)
-            val db = getHabitDatabase(builder)
-            HabitRepo(db.habitDao())
+        startKoin {
+            androidContext(applicationContext)
+            modules(platformModule, sharedModule)
         }
 
         setContent {

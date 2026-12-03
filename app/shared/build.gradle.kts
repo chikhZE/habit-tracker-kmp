@@ -47,6 +47,7 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.compose.uiTooling)
+            implementation(libs.koin.android)
         }
         commonMain.dependencies {
             api(project(":core"))
@@ -63,8 +64,9 @@ kotlin {
             implementation(libs.jetbrains.navigation.compose)
             implementation("dev.seyfarth:tabler-icons-kmp:1.0.0")
             implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
-
-
+            implementation(libs.koin.core)
+            implementation(libs.koin.compose)
+            implementation(libs.koin.compose.viewmodel)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

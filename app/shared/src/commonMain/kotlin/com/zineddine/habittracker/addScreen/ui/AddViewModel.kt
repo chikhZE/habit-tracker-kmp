@@ -3,11 +3,11 @@ package com.zineddine.habittracker.addScreen.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.zineddine.habittracker.mainStructure.data.HabitRepo
-import com.zineddine.habittracker.mainStructure.data.HabitRepoProvider
 import kotlinx.coroutines.launch
 
-class AddViewModel : ViewModel() {
-    private val repository: HabitRepo = HabitRepoProvider.get()
+class AddViewModel(
+    private val repository: HabitRepo
+) : ViewModel() {
 
     fun SaveNewHabit(name: String, icon: Int) {
         viewModelScope.launch {

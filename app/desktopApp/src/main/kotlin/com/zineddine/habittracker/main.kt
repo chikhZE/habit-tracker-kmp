@@ -2,15 +2,13 @@ package com.zineddine.habittracker
 
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
-import com.zineddine.habittracker.mainStructure.data.HabitRepo
-import com.zineddine.habittracker.mainStructure.data.HabitRepoProvider
-import com.zineddine.habittracker.mainStructure.data.getHabitDatabase
+import com.zineddine.habittracker.di.platformModule
+import com.zineddine.habittracker.di.sharedModule
+import org.koin.core.context.startKoin
 
 fun main() = application {
-    HabitRepoProvider.initialize {
-        val builder = getDesktopDatabaseBuilder()
-        val db = getHabitDatabase(builder)
-        HabitRepo(db.habitDao())
+    startKoin {
+        modules(platformModule, sharedModule)
     }
 
     Window(

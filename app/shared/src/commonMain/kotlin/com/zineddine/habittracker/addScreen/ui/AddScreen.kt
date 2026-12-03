@@ -37,7 +37,7 @@ import androidx.compose.ui.input.key.Key.Companion.R
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import org.koin.compose.viewmodel.koinViewModel
 import com.zineddine.habittracker.mainStructure.data.habitIcons
 import dev.seyfarth.tablericons.TablerIcons
 import dev.seyfarth.tablericons.TablerIcons.Outlined
@@ -126,7 +126,7 @@ import dev.seyfarth.tablericons.outlined.Yoga
 @Composable
 fun AddScreen(
     modifier: Modifier = Modifier,
-    viewModel: AddViewModel = viewModel()
+    viewModel: AddViewModel = koinViewModel()
 ) {
     var selectedIconIndex by remember { mutableStateOf(0) }
     var habitNameValue by remember { mutableStateOf("") }

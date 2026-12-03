@@ -12,6 +12,7 @@ dependencies {
     implementation(compose.desktop.currentOs)
     implementation(libs.androidx.room.runtime.jvm)
     implementation(libs.kotlinx.coroutinesSwing)
+    implementation(libs.koin.core)
 
     implementation(libs.compose.uiToolingPreview)
 }

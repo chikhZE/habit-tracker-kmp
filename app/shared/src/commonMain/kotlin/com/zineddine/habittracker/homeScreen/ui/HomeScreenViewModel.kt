@@ -1,6 +1,5 @@
 package com.zineddine.habittracker.homeScreen.ui
 
-import com.zineddine.habittracker.mainStructure.data.HabitRepoProvider
 import com.zineddine.habittracker.homeScreen.ui.HomeViewModel.Companion.todayDate
 import com.zineddine.habittracker.mainStructure.data.HabitRepo
 import com.zineddine.habittracker.mainStructure.data.TodayHabitItem
@@ -42,7 +41,7 @@ sealed interface HabitsUiEvent {
 }
 
 class HomeViewModel(
-    private val repository: HabitRepo = HabitRepoProvider.get()
+    private val repository: HabitRepo
 ) : ViewModel() {
     private val scope: CoroutineScope = viewModelScope
     private val _uiState = MutableStateFlow(HabitsUiState())
