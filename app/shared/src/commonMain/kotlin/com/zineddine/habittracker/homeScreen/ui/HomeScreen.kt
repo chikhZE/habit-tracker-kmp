@@ -36,7 +36,7 @@ import dev.seyfarth.tablericons.outlined.Trash
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
-    viewModel: HomeViewModel = koinViewModel()
+    viewModel: HomeViewModel = koinViewModel<HomeViewModel>()
 ) {
     val uiState by viewModel.uiState.collectAsState()
     Column(

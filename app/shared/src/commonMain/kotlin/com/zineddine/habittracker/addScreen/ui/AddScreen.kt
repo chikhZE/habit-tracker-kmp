@@ -126,7 +126,7 @@ import dev.seyfarth.tablericons.outlined.Yoga
 @Composable
 fun AddScreen(
     modifier: Modifier = Modifier,
-    viewModel: AddViewModel = koinViewModel()
+    viewModel: AddViewModel = koinViewModel<AddViewModel>()
 ) {
     var selectedIconIndex by remember { mutableStateOf(0) }
     var habitNameValue by remember { mutableStateOf("") }

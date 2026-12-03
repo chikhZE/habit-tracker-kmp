@@ -1,11 +1,27 @@
 package com.zineddine.habittracker.statisticsScreen.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.*
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -20,22 +36,9 @@ import dev.seyfarth.tablericons.filled.Flame
 import dev.seyfarth.tablericons.filled.Star
 import dev.seyfarth.tablericons.filled.Trophy
 import dev.seyfarth.tablericons.outlined.Checkbox
+import org.koin.compose.viewmodel.koinViewModel
 
-data class HabitStatsItem(
-    val id: String,
-    val name: String,
-    val iconKey: Int,
-    val completionRate: Int
-)
 
-data class StatisticsUiState(
-    val periodSummary: String = "Last 7 Days",
-    val currentStreak: Int = 12,
-    val longestStreak: Int = 45,
-    val totalCompletions: Int = 205,
-    val overallAdherence: Int = 88, // %
-    val topHabits: List<HabitStatsItem> = sampleTopHabits
-)
 val sampleTopHabits = listOf(
     HabitStatsItem(
         id = "h_read",
@@ -63,19 +66,12 @@ val sampleTopHabits = listOf(
     )
 )
 
-val sampleUiState = StatisticsUiState(
-    periodSummary = "Performance this Week",
-    currentStreak = 12,
-    longestStreak = 28,
-    totalCompletions = 146,
-    overallAdherence = 82,
-    topHabits = sampleTopHabits
-)
 @Composable
 fun StatisticsScreen(
     modifier: Modifier = Modifier,
-    uiState: StatisticsUiState,
+    viewModel: StatisticsViewModel = koinViewModel<StatisticsViewModel>()
 ) {
+    val uiState by viewModel.uiState.collectAsState()
     LazyColumn(
         modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
         contentPadding = PaddingValues(16.dp),
@@ -161,7 +157,7 @@ fun StatisticsScreen(
 
         item {
             Text(
-                text = "Top Performer Habits",
+                text = "Performer Habits",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onBackground,
