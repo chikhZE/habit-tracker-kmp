@@ -27,6 +27,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.zineddine.habittracker.addScreen.ui.AddScreen
 import com.zineddine.habittracker.homeScreen.ui.HomeScreen
 import com.zineddine.habittracker.mainStructure.ui.HabitTrackerTheme
 import com.zineddine.habittracker.mainStructure.ui.NavBottom
@@ -76,10 +77,10 @@ fun MobileApp() {
 
             }
             composable("add_screen") {
-                /*AddScreen(
+                AddScreen(
                     modifier = Modifier
                         .padding(innerPadding)
-                )*/
+                )
             }
             composable("settings_screen") {
                 Text("settings_screen")
