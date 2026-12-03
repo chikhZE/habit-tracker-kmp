@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
@@ -25,6 +26,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.zineddine.habittracker.mainStructure.data.getColorFromNum
+import com.zineddine.habittracker.mainStructure.data.habitIcons
 import dev.seyfarth.tablericons.TablerIcons
 import dev.seyfarth.tablericons.outlined.Trash
 
@@ -32,14 +36,9 @@ import dev.seyfarth.tablericons.outlined.Trash
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
-    //hiltViewModel: HabitViewModel = hiltViewModel()
+    viewModel: HomeViewModel = viewModel<HomeViewModel>()
 ) {
-    //val habitList by hiltViewModel.habitList.collectAsState()
-    val habitCount = 5 // by hiltViewModel.habitCount.collectAsState()
-    val habitCompleted = 4// by hiltViewModel.completedHabitCount.collectAsState()
-    //val habitCompletedRate by hiltViewModel.completedHabitRate.collectAsState()
-
-    val habitList =
+    val uiState by viewModel.uiState.collectAsState()
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -54,14 +53,14 @@ fun HomeScreen(
         )
         {
             Text(
-                text = if(habitCount> 0) "50%" else "there is no habits",
-                fontSize = if(habitCount> 0) 60.sp else 24.sp,
-                color = Color(0xff00ff)
+                text = if(uiState.totalCount> 0) "${uiState.progressPercentage}%" else "there is no habits",
+                fontSize = if(uiState.totalCount> 0) 60.sp else 24.sp,
+                color = getColorFromNum(uiState.progressPercentage)
             )
             Spacer(Modifier.height(16.dp))
 
             Text(
-                text = "$habitCompleted/$habitCount" + "Habit Completed",
+                text = "${uiState.completedCount}/${uiState.totalCount}" + "Habit Completed",
                 color = Color.White
             )
 
@@ -71,13 +70,18 @@ fun HomeScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            items(5){ item ->
+            items(uiState.habits){ habit ->
                 HabitCard(
-                    "hello",
-                    0,
-                    true,
-                    onDelete = {/*hiltViewModel.deleteHabitById(item.id)*/},
-                    onCheck = {/*hiltViewModel.updateHabit(item,!item.isCompleted)*/}
+                    habit.name,
+                    habit.iconKey,
+                    habit.isCompletedToday,
+                    onDelete = {
+                        viewModel.onEvent(HabitsUiEvent.DeleteHabit(habit.id))
+                    },
+                    onCheck = {
+                    /*hiltViewModel.updateHabit(item,!item.isCompleted)*/
+                        viewModel.onEvent(HabitsUiEvent.ToggleHabit(habit.id))
+                    }
                 )
             }
 
@@ -113,7 +117,7 @@ fun HabitCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                imageVector = TablerIcons.Outlined.Trash,//habitIcons[iconIndex],
+                imageVector = habitIcons[iconIndex],
                 contentDescription = null
             )
             Text(

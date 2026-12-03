@@ -37,6 +37,8 @@ import androidx.compose.ui.input.key.Key.Companion.R
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.zineddine.habittracker.mainStructure.data.habitIcons
 import dev.seyfarth.tablericons.TablerIcons
 import dev.seyfarth.tablericons.TablerIcons.Outlined
 import dev.seyfarth.tablericons.outlined.Alarm
@@ -124,7 +126,7 @@ import dev.seyfarth.tablericons.outlined.Yoga
 @Composable
 fun AddScreen(
     modifier: Modifier = Modifier,
-    //hiltviewModel: HabitViewModel = hiltViewModel()
+    viewModel: AddViewModel = viewModel()
 ) {
     var selectedIconIndex by remember { mutableStateOf(0) }
     var habitNameValue by remember { mutableStateOf("") }
@@ -182,12 +184,12 @@ fun AddScreen(
         }
         Spacer(Modifier.height(16.dp))
         Button(
-            onClick = {/*
+            onClick = {
                 if(habitNameValue.isNotBlank()) {
-                    hiltviewModel.insertNewHabit(habitNameValue,selectedIconIndex)
+                    viewModel.SaveNewHabit(habitNameValue,selectedIconIndex)
                     habitNameValue = ""
                     selectedIconIndex = 0
-                }*/
+                }
             },
             modifier = Modifier
                 .fillMaxWidth(),
@@ -211,42 +213,3 @@ fun AddScreen(
 
 
 }
-
-
-
-
-val habitIcons = listOf(
-    Outlined.Droplet,
-    Outlined.Sun,
-    Outlined.Book,
-    Outlined.Barbell,
-    Outlined.Run,
-    Outlined.Bed,
-    Outlined.Coffee,
-    Outlined.Yoga,
-    Outlined.Code,
-    Outlined.Language,
-    Outlined.Brush,
-    Outlined.Music,
-    Outlined.ToolsKitchen2,
-    Outlined.CircleCheck,
-    Outlined.Pencil,
-    Outlined.Hourglass,
-    Outlined.PigMoney,
-    Outlined.ShoppingCart,
-    Outlined.Pill,
-    Outlined.Paw,
-    Outlined.WashHand,
-    Outlined.Leaf,
-    Outlined.Clock,
-    Outlined.DeviceLaptop,
-    Outlined.DeviceMobile,
-    Outlined.Heart,
-    Outlined.Star,
-    Outlined.Home,
-    Outlined.Pizza,
-    Outlined.Cash,
-    Outlined.BuildingMosque,
-    Outlined.MoodHappy,
-
-    )

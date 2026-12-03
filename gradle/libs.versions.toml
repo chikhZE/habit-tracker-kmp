@@ -21,6 +21,8 @@ room = "2.7.0-alpha13"
 sqlite = "2.7.1"
 ksp = "2.3.14"
 navigationCompose = "2.10.0"
+roomKtx = "2.8.5"
+roomRuntimeJvm = "2.8.5"
 
 
 
@@ -52,6 +54,8 @@ androidx-sqlite-bundled = { module = "androidx.sqlite:sqlite-bundled", version.r
 androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
 jetbrains-navigation-compose = { module = "org.jetbrains.androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
+androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "roomKtx" }
+androidx-room-runtime-jvm = { group = "androidx.room", name = "room-runtime-jvm", version.ref = "roomRuntimeJvm" }
 
 
 [plugins]

@@ -10,6 +10,7 @@ dependencies {
     implementation(project(":app:shared"))
 
     implementation(compose.desktop.currentOs)
+    implementation(libs.androidx.room.runtime.jvm)
     implementation(libs.kotlinx.coroutinesSwing)
 
     implementation(libs.compose.uiToolingPreview)
