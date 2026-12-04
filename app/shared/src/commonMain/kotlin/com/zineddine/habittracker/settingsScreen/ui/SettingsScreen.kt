@@ -13,28 +13,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.zineddine.habittracker.settingsScreen.ui.MockSettingsData.sampleUiState
 import com.zineddine.habittracker.statisticsScreen.ui.sampleTopHabits
 import dev.seyfarth.tablericons.TablerIcons
 import dev.seyfarth.tablericons.outlined.*
 
-data class SettingsUiState(
-    val isDarkMode: Boolean = true,
-    val isDailyReminderEnabled: Boolean = true,
-    val reminderTimeText: String = "08:00 PM",
-    val confirmBeforeDelete: Boolean = true,
-    val syncStatusText: String = "Offline Mode (Local SQLite)",
-    val appVersion: String = "v1.0.0"
-)
 
-sealed interface SettingsUiEvent {
-    data class ToggleDarkMode(val enabled: Boolean) : SettingsUiEvent
-    data class ToggleDailyReminder(val enabled: Boolean) : SettingsUiEvent
-    data object ChangeReminderTimeClicked : SettingsUiEvent
-    data class ToggleConfirmBeforeDelete(val enabled: Boolean) : SettingsUiEvent
-    data object ExportBackupClicked : SettingsUiEvent
-    data object ResetAllDataClicked : SettingsUiEvent
-}
 
 object MockSettingsData {
     val sampleUiState = SettingsUiState(
@@ -50,9 +35,10 @@ object MockSettingsData {
 @Composable
 fun SettingsScreen(
     modifier: Modifier = Modifier,
-    uiState: SettingsUiState = sampleUiState,
     onEvent: (SettingsUiEvent) -> Unit = {},
+    viewModel: SettingsViewModel = viewModel()
 ) {
+    val uiState by viewModel.uiState.collectAsState()
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
@@ -85,12 +71,7 @@ fun SettingsScreen(
                     color = Color.White
                 )
                 Spacer(Modifier.height(6.dp))
-                Text(
-                    text = uiState.syncStatusText,
-                    fontSize = 13.sp,
-                    color = Color(0xFF27C93F),
-                    fontWeight = FontWeight.Medium
-                )
+
             }
         }
 
@@ -108,15 +89,7 @@ fun SettingsScreen(
                         title = "Dark Theme",
                         subtitle = "Minimalist dark interface",
                         checked = uiState.isDarkMode,
-                        onCheckedChange = { onEvent(SettingsUiEvent.ToggleDarkMode(it)) }
-                    )
-                    HorizontalDivider(color = Color.Gray.copy(alpha = 0.25f))
-                    SettingsSwitchRow(
-                        icon = TablerIcons.Outlined.ShieldCheck,
-                        title = "Confirm Before Delete",
-                        subtitle = "Ask confirmation when removing a habit",
-                        checked = uiState.confirmBeforeDelete,
-                        onCheckedChange = { onEvent(SettingsUiEvent.ToggleConfirmBeforeDelete(it)) }
+                        onCheckedChange = { viewModel.onEvent(SettingsUiEvent.ToggleDarkMode(it)) }
                     )
                 }
             }
@@ -136,9 +109,9 @@ fun SettingsScreen(
                         title = "Daily Reminder",
                         subtitle = "Get reminded to complete today's habits",
                         checked = uiState.isDailyReminderEnabled,
-                        onCheckedChange = { onEvent(SettingsUiEvent.ToggleDailyReminder(it)) }
+                        onCheckedChange = { viewModel.onEvent(SettingsUiEvent.ToggleDailyReminder(it)) }
                     )
-                    if (uiState.isDailyReminderEnabled) {
+                   /* if (uiState.isDailyReminderEnabled) {
                         HorizontalDivider(color = Color.Gray.copy(alpha = 0.25f))
                         SettingsActionRow(
                             icon = TablerIcons.Outlined.Clock,
@@ -146,7 +119,7 @@ fun SettingsScreen(
                             trailingText = uiState.reminderTimeText,
                             onClick = { onEvent(SettingsUiEvent.ChangeReminderTimeClicked) }
                         )
-                    }
+                    }*/
                 }
             }
         }
@@ -160,13 +133,7 @@ fun SettingsScreen(
                 colors = CardDefaults.cardColors(containerColor = Color.DarkGray)
             ) {
                 Column {
-                    SettingsActionRow(
-                        icon = TablerIcons.Outlined.DatabaseExport,
-                        title = "Export Backup (JSON)",
-                        subtitle = "Save a local copy of habits & completions",
-                        onClick = { onEvent(SettingsUiEvent.ExportBackupClicked) }
-                    )
-                    HorizontalDivider(color = Color.Gray.copy(alpha = 0.25f))
+
                     SettingsActionRow(
                         icon = TablerIcons.Outlined.Trash,
                         title = "Reset All Data",

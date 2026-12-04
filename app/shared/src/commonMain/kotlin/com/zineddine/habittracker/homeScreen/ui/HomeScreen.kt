@@ -47,7 +47,8 @@ fun HomeScreen(
             modifier = Modifier
                 .height(300.dp)
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.primary),
+                .padding(24.dp)
+                .background(MaterialTheme.colorScheme.primary ,shape = MaterialTheme.shapes.medium),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         )
