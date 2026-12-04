@@ -40,32 +40,6 @@ import dev.seyfarth.tablericons.outlined.Checkbox
 import org.koin.compose.viewmodel.koinViewModel
 
 
-val sampleTopHabits = listOf(
-    HabitStatsItem(
-        id = "h_read",
-        name = "Read 15 pages",
-        iconKey = 0,
-        completionRate = 95
-    ),
-    HabitStatsItem(
-        id = "h_code",
-        name = "Kotlin & KMP practice",
-        iconKey = 1,
-        completionRate = 88
-    ),
-    HabitStatsItem(
-        id = "h_train",
-        name = "Morning workout",
-        iconKey = 2,
-        completionRate = 80
-    ),
-    HabitStatsItem(
-        id = "h_water",
-        name = "Drink 2.5L water",
-        iconKey = 3,
-        completionRate = 50
-    )
-)
 
 @Composable
 fun StatisticsScreen(

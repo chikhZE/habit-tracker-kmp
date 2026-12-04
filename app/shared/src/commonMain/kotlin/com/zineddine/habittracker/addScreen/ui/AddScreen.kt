@@ -71,22 +71,22 @@ fun AddScreen(
             HabitTemplate(
                 name = "Read 15 pages",
                 icon = TablerIcons.Outlined.Book,
-                iconIndex = 0
+                iconIndex = 2
             ),
             HabitTemplate(
                 name = "Morning workout",
                 icon = TablerIcons.Outlined.Barbell,
-                iconIndex = 2
+                iconIndex = 3
             ),
             HabitTemplate(
                 name = "Drink 2.5L water",
                 icon = TablerIcons.Outlined.Droplet,
-                iconIndex = 3
+                iconIndex = 0
             ),
             HabitTemplate(
                 name = "Code 1 hour",
                 icon = TablerIcons.Outlined.Code,
-                iconIndex = 1
+                iconIndex = 8
             ),
             HabitTemplate(
                 name = "Sleep early",

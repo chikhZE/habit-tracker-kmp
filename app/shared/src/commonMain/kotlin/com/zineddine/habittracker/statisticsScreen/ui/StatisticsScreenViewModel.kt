@@ -25,11 +25,11 @@ data class HabitStatsItem(
 
 data class StatisticsUiState(
     val periodSummary: String = "Last 7 Days",
-    val currentStreak: Int = 12,
-    val longestStreak: Int = 45,
-    val totalCompletions: Int = 205,
-    val overallAdherence: Int = 88,
-    val topHabits: List<HabitStatsItem> = sampleTopHabits
+    val currentStreak: Int = 0,
+    val longestStreak: Int = 0,
+    val totalCompletions: Int = 0,
+    val overallAdherence: Int = 0,
+    val topHabits: List<HabitStatsItem> = emptyList()
 )
 
 
