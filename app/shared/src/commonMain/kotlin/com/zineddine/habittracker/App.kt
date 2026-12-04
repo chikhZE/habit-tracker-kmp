@@ -16,6 +16,7 @@ import com.zineddine.habittracker.addScreen.ui.AddScreen
 import com.zineddine.habittracker.homeScreen.ui.HomeScreen
 import com.zineddine.habittracker.mainStructure.ui.HabitTrackerTheme
 import com.zineddine.habittracker.mainStructure.ui.NavBottom
+import com.zineddine.habittracker.settingsScreen.ui.SettingsScreen
 import com.zineddine.habittracker.statisticsScreen.ui.StatisticsScreen
 
 @Composable
@@ -66,7 +67,7 @@ fun MobileApp() {
                 )
             }
             composable("settings_screen") {
-                Text("settings_screen")
+                SettingsScreen(Modifier.padding(innerPadding))
 
             }
         }

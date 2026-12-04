@@ -57,7 +57,7 @@ fun NavBottom(
             },
 
             icon = { Icon(TablerIcons.Outlined.ChartColumn, contentDescription = null, tint = Color.White) },
-            label = { Text(text = "hello", color = Color.White) },
+            label = { Text(text = "Statistics", color = Color.White) },
             colors = NavigationBarItemDefaults.colors(
                 indicatorColor = MaterialTheme.colorScheme.secondary,
             )
@@ -76,7 +76,7 @@ fun NavBottom(
             },
 
             icon = { Icon(TablerIcons.Outlined.Plus, contentDescription = null, tint = Color.White) },
-            label = { Text(text = "add", color = Color.White) },
+            label = { Text(text = "Add", color = Color.White) },
             colors = NavigationBarItemDefaults.colors(
                 indicatorColor = MaterialTheme.colorScheme.secondary,
             )
