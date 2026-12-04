@@ -21,6 +21,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -39,6 +44,33 @@ fun HomeScreen(
     viewModel: HomeViewModel = koinViewModel<HomeViewModel>()
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    var habitToDeleteId by remember { mutableStateOf<String?>(null) }
+
+    if (habitToDeleteId != null) {
+        AlertDialog(
+            onDismissRequest = { habitToDeleteId = null },
+            title = { Text("Delete Habit") },
+            text = { Text("Are you sure you want to delete this habit?") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        habitToDeleteId?.let { id ->
+                            viewModel.onEvent(HabitsUiEvent.DeleteHabit(id))
+                        }
+                        habitToDeleteId = null
+                    }
+                ) {
+                    Text("Delete", color = Color.Red)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { habitToDeleteId = null }) {
+                    Text("Cancel")
+                }
+            }
+        )
+    }
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -77,7 +109,7 @@ fun HomeScreen(
                     habit.iconKey,
                     habit.isCompletedToday,
                     onDelete = {
-                        viewModel.onEvent(HabitsUiEvent.DeleteHabit(habit.id))
+                        habitToDeleteId = habit.id
                     },
                     onCheck = {
                     /*hiltViewModel.updateHabit(item,!item.isCompleted)*/

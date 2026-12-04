@@ -18,6 +18,7 @@ interface HabitRepository {
     suspend fun addHabit(name: String, iconKey: Int)
     suspend fun toggleHabitCompletion(habitId: String, date: LocalDate)
     suspend fun deleteHabit(habitId: String)
+    suspend fun clearAllData()
 }
 
 class HabitRepo(
@@ -85,6 +86,10 @@ class HabitRepo(
 
     override suspend fun deleteHabit(habitId: String) {
         dao.deleteHabit(habitId)
+    }
+
+    override suspend fun clearAllData() {
+        dao.clearAllData()
     }
 
     private fun currentLocalDate(): LocalDate =

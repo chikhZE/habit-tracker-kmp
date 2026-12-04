@@ -12,6 +12,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.RoomDatabase
+import androidx.room.Transaction
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
 import kotlinx.coroutines.flow.Flow
@@ -72,6 +73,18 @@ interface HabitDao {
 
     @Query("DELETE FROM habit_completions WHERE habitId = :habitId AND completedDateEpochDays = :dateEpochDays")
     suspend fun deleteCompletion(habitId: String, dateEpochDays: Int)
+
+    @Query("DELETE FROM habit_completions")
+    suspend fun deleteAllCompletions()
+
+    @Query("DELETE FROM habits")
+    suspend fun deleteAllHabits()
+
+    @Transaction
+    suspend fun clearAllData() {
+        deleteAllCompletions()
+        deleteAllHabits()
+    }
 }
 
 @Database(

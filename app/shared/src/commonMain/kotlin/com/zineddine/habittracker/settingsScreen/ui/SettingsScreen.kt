@@ -13,7 +13,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import org.koin.compose.viewmodel.koinViewModel
 import com.zineddine.habittracker.settingsScreen.ui.MockSettingsData.sampleUiState
 import com.zineddine.habittracker.statisticsScreen.ui.sampleTopHabits
 import dev.seyfarth.tablericons.TablerIcons
@@ -35,10 +35,34 @@ object MockSettingsData {
 @Composable
 fun SettingsScreen(
     modifier: Modifier = Modifier,
-    onEvent: (SettingsUiEvent) -> Unit = {},
-    viewModel: SettingsViewModel = viewModel()
+    viewModel: SettingsViewModel = koinViewModel<SettingsViewModel>()
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    var showResetDialog by remember { mutableStateOf(false) }
+
+    if (showResetDialog) {
+        AlertDialog(
+            onDismissRequest = { showResetDialog = false },
+            title = { Text("Reset All Data") },
+            text = { Text("Are you sure you want to delete all habits and history permanently? This action cannot be undone.") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        viewModel.onEvent(SettingsUiEvent.ResetAllDataClicked)
+                        showResetDialog = false
+                    }
+                ) {
+                    Text("Reset", color = Color.Red)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showResetDialog = false }) {
+                    Text("Cancel")
+                }
+            }
+        )
+    }
+
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
@@ -140,7 +164,7 @@ fun SettingsScreen(
                         subtitle = "Delete all habits and history permanently",
                         titleColor = Color.Red,
                         iconTint = Color.Red,
-                        onClick = { onEvent(SettingsUiEvent.ResetAllDataClicked) }
+                        onClick = { showResetDialog = true }
                     )
                 }
             }
