@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.sp
 import org.koin.compose.viewmodel.koinViewModel
 import com.zineddine.habittracker.mainStructure.data.getColorFromNum
 import com.zineddine.habittracker.mainStructure.data.habitIcons
+import com.zineddine.habittracker.mainStructure.ui.LocalAppStrings
 import dev.seyfarth.tablericons.TablerIcons
 import dev.seyfarth.tablericons.outlined.Trash
 
@@ -44,13 +45,14 @@ fun HomeScreen(
     viewModel: HomeViewModel = koinViewModel<HomeViewModel>()
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val strings = LocalAppStrings.current
     var habitToDeleteId by remember { mutableStateOf<String?>(null) }
 
     if (habitToDeleteId != null) {
         AlertDialog(
             onDismissRequest = { habitToDeleteId = null },
-            title = { Text("Delete Habit") },
-            text = { Text("Are you sure you want to delete this habit?") },
+            title = { Text(strings.deleteHabitTitle) },
+            text = { Text(strings.deleteHabitMessage) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -60,12 +62,12 @@ fun HomeScreen(
                         habitToDeleteId = null
                     }
                 ) {
-                    Text("Delete", color = Color.Red)
+                    Text(strings.delete, color = Color.Red)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { habitToDeleteId = null }) {
-                    Text("Cancel")
+                    Text(strings.cancel)
                 }
             }
         )
@@ -86,14 +88,14 @@ fun HomeScreen(
         )
         {
             Text(
-                text = if(uiState.totalCount> 0) "${uiState.progressPercentage}%" else "there is no habits",
+                text = if(uiState.totalCount> 0) "${uiState.progressPercentage}%" else strings.noHabits,
                 fontSize = if(uiState.totalCount> 0) 60.sp else 24.sp,
                 color = getColorFromNum(uiState.progressPercentage)
             )
             Spacer(Modifier.height(16.dp))
 
             Text(
-                text = "${uiState.completedCount}/${uiState.totalCount}" + "Habit Completed",
+                text = "${uiState.completedCount}/${uiState.totalCount} ${strings.habitCompleted}",
                 color = Color.White
             )
 

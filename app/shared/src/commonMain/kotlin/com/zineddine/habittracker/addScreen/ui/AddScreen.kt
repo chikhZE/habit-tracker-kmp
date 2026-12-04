@@ -40,6 +40,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zineddine.habittracker.mainStructure.data.habitIcons
+import com.zineddine.habittracker.mainStructure.ui.LocalAppStrings
 import dev.seyfarth.tablericons.TablerIcons
 import dev.seyfarth.tablericons.outlined.Apple
 import dev.seyfarth.tablericons.outlined.Barbell
@@ -50,7 +51,7 @@ import dev.seyfarth.tablericons.outlined.Moon
 import dev.seyfarth.tablericons.outlined.Run
 import org.koin.compose.viewmodel.koinViewModel
 
-private data class HabitTemplate(
+data class HabitTemplate(
     val name: String,
     val icon: ImageVector,
     val iconIndex: Int
@@ -61,40 +62,31 @@ fun AddScreen(
     modifier: Modifier = Modifier,
     viewModel: AddViewModel = koinViewModel<AddViewModel>()
 ) {
+    val strings = LocalAppStrings.current
     var selectedIconIndex by remember { mutableStateOf(0) }
     var habitNameValue by remember { mutableStateOf("") }
 
     val templates = remember {
         listOf(
             HabitTemplate(
-                name = "Eat healthy",
-                icon = TablerIcons.Outlined.Apple,
-                iconIndex = 32
+                name = "Read 15 pages",
+                icon = TablerIcons.Outlined.Book,
+                iconIndex = 0
             ),
             HabitTemplate(
-                name = "Read books",
-                icon = TablerIcons.Outlined.Book,
+                name = "Morning workout",
+                icon = TablerIcons.Outlined.Barbell,
                 iconIndex = 2
             ),
             HabitTemplate(
-                name = "Drink water",
+                name = "Drink 2.5L water",
                 icon = TablerIcons.Outlined.Droplet,
-                iconIndex =0
-            ),
-            HabitTemplate(
-                name = "Workout",
-                icon = TablerIcons.Outlined.Barbell,
                 iconIndex = 3
             ),
             HabitTemplate(
-                name = "Morning run",
-                icon = TablerIcons.Outlined.Run,
-                iconIndex = 4
-            ),
-            HabitTemplate(
-                name = "Coding practice",
+                name = "Code 1 hour",
                 icon = TablerIcons.Outlined.Code,
-                iconIndex = 8
+                iconIndex = 1
             ),
             HabitTemplate(
                 name = "Sleep early",
@@ -110,7 +102,7 @@ fun AddScreen(
             .padding(16.dp)
     ) {
         Text(
-            text = "Habit Name",
+            text = strings.habitName,
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(Modifier.height(8.dp))
@@ -236,7 +228,7 @@ fun AddScreen(
             colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.primary)
         ) {
             Text(
-                text = "Save Habit",
+                text = strings.saveHabit,
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center,
                 color = White

@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zineddine.habittracker.mainStructure.data.getColorFromNum
 import com.zineddine.habittracker.mainStructure.data.habitIcons
+import com.zineddine.habittracker.mainStructure.ui.LocalAppStrings
 import dev.seyfarth.tablericons.TablerIcons
 import dev.seyfarth.tablericons.filled.Flame
 import dev.seyfarth.tablericons.filled.Star
@@ -72,6 +73,7 @@ fun StatisticsScreen(
     viewModel: StatisticsViewModel = koinViewModel<StatisticsViewModel>()
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val strings = LocalAppStrings.current
     LazyColumn(
         modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
         contentPadding = PaddingValues(16.dp),
@@ -87,7 +89,7 @@ fun StatisticsScreen(
                 verticalArrangement = Arrangement.Center
             ) {
                 Text(
-                    text = uiState.periodSummary,
+                    text = strings.last7Days,
                     fontSize = 20.sp,
                     color = Color.White,
                     fontWeight = FontWeight.Medium
@@ -101,7 +103,7 @@ fun StatisticsScreen(
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    text = "Overall Habit Adherence",
+                    text = strings.overallAdherence,
                     color = Color.White
                 )
             }
@@ -109,7 +111,7 @@ fun StatisticsScreen(
 
         item {
             Text(
-                text = "Performance Highlights",
+                text = strings.performanceHighlights,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onBackground,
@@ -123,15 +125,15 @@ fun StatisticsScreen(
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 StatCard(
-                    title = "Current Streak",
-                    value = "${uiState.currentStreak} Days",
+                    title = strings.currentStreak,
+                    value = "${uiState.currentStreak} ${strings.days}",
                     icon = TablerIcons.Filled.Flame,
                     color = Color(0xFFFF9800),
                     modifier = Modifier.weight(1f)
                 )
                 StatCard(
-                    title = "Longest Streak",
-                    value = "${uiState.longestStreak} Days",
+                    title = strings.longestStreak,
+                    value = "${uiState.longestStreak} ${strings.days}",
                     icon = TablerIcons.Filled.Trophy,
                     color = Color(0xFFFFC107),
                     modifier = Modifier.weight(1f)
@@ -144,7 +146,7 @@ fun StatisticsScreen(
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 StatCard(
-                    title = "Total Completed",
+                    title = strings.totalCompleted,
                     value = "${uiState.totalCompletions}",
                     icon = TablerIcons.Filled.Star,
                     color = Color(0xFF27C93F),
@@ -157,7 +159,7 @@ fun StatisticsScreen(
 
         item {
             Text(
-                text = "Performer Habits",
+                text = strings.performerHabits,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onBackground,

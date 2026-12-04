@@ -67,6 +67,8 @@ kotlin {
             implementation(libs.koin.core)
             implementation(libs.koin.compose)
             implementation(libs.koin.compose.viewmodel)
+            implementation("androidx.datastore:datastore-core:1.3.0")
+            implementation("androidx.datastore:datastore-preferences-core:1.3.0")
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

@@ -15,20 +15,29 @@ import androidx.navigation.compose.rememberNavController
 import com.zineddine.habittracker.addScreen.ui.AddScreen
 import com.zineddine.habittracker.homeScreen.ui.HomeScreen
 import com.zineddine.habittracker.mainStructure.ui.HabitTrackerTheme
+import com.zineddine.habittracker.mainStructure.ui.LocalAppStrings
 import com.zineddine.habittracker.mainStructure.ui.NavBottom
+import com.zineddine.habittracker.mainStructure.ui.getStrings
+import com.zineddine.habittracker.settingsScreen.data.SettingsRepository
 import com.zineddine.habittracker.settingsScreen.ui.SettingsScreen
 import com.zineddine.habittracker.statisticsScreen.ui.StatisticsScreen
+import org.koin.compose.koinInject
 
 @Composable
 @Preview
 fun App() {
-    HabitTrackerTheme {
-        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-            MobileApp()
+    val settingsRepository = koinInject<SettingsRepository>()
+    val isDarkMode by settingsRepository.isDarkMode.collectAsState()
+    val currentLang by settingsRepository.language.collectAsState()
+    val strings = getStrings(currentLang)
+
+    CompositionLocalProvider(LocalAppStrings provides strings) {
+        HabitTrackerTheme(darkTheme = isDarkMode) {
+            BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                MobileApp()
+            }
         }
     }
-
-
 }
 
 

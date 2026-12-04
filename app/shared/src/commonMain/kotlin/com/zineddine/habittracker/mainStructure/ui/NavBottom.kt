@@ -17,7 +17,6 @@ import dev.seyfarth.tablericons.outlined.ChartColumn
 import dev.seyfarth.tablericons.outlined.Home
 import dev.seyfarth.tablericons.outlined.Plus
 import dev.seyfarth.tablericons.outlined.Settings
-import org.jetbrains.compose.resources.stringResource
 
 
 @Composable
@@ -26,6 +25,7 @@ fun NavBottom(
 ) {
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
+    val strings = LocalAppStrings.current
     NavigationBar(
         containerColor = MaterialTheme.colorScheme.primary,
         tonalElevation = 8.dp
@@ -41,7 +41,7 @@ fun NavBottom(
             },
 
             icon = { Icon(TablerIcons.Outlined.Home, contentDescription = null, tint = Color.White) },
-            label = { Text(text = "Home", color = Color.White) },
+            label = { Text(text = strings.home, color = Color.White) },
             colors = NavigationBarItemDefaults.colors(
                 indicatorColor = MaterialTheme.colorScheme.secondary,
             )
@@ -57,7 +57,7 @@ fun NavBottom(
             },
 
             icon = { Icon(TablerIcons.Outlined.ChartColumn, contentDescription = null, tint = Color.White) },
-            label = { Text(text = "Statistics", color = Color.White) },
+            label = { Text(text = strings.statistics, color = Color.White) },
             colors = NavigationBarItemDefaults.colors(
                 indicatorColor = MaterialTheme.colorScheme.secondary,
             )
@@ -76,7 +76,7 @@ fun NavBottom(
             },
 
             icon = { Icon(TablerIcons.Outlined.Plus, contentDescription = null, tint = Color.White) },
-            label = { Text(text = "Add", color = Color.White) },
+            label = { Text(text = strings.add, color = Color.White) },
             colors = NavigationBarItemDefaults.colors(
                 indicatorColor = MaterialTheme.colorScheme.secondary,
             )
@@ -92,7 +92,7 @@ fun NavBottom(
             },
 
             icon = { Icon(TablerIcons.Outlined.Settings, contentDescription = null, tint = Color.White) },
-            label = { Text(text = "Settings", color = Color.White) },
+            label = { Text(text = strings.settings, color = Color.White) },
             colors = NavigationBarItemDefaults.colors(
                 indicatorColor = MaterialTheme.colorScheme.secondary,
             )

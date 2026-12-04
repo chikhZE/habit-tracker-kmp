@@ -14,23 +14,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.koin.compose.viewmodel.koinViewModel
-import com.zineddine.habittracker.settingsScreen.ui.MockSettingsData.sampleUiState
-import com.zineddine.habittracker.statisticsScreen.ui.sampleTopHabits
+import com.zineddine.habittracker.mainStructure.ui.LocalAppStrings
 import dev.seyfarth.tablericons.TablerIcons
 import dev.seyfarth.tablericons.outlined.*
-
-
-
-object MockSettingsData {
-    val sampleUiState = SettingsUiState(
-        isDarkMode = true,
-        isDailyReminderEnabled = true,
-        reminderTimeText = "08:30 PM",
-        confirmBeforeDelete = true,
-        syncStatusText = "Offline Mode • Local Storage Active",
-        appVersion = "v1.0.0"
-    )
-}
 
 @Composable
 fun SettingsScreen(
@@ -38,13 +24,15 @@ fun SettingsScreen(
     viewModel: SettingsViewModel = koinViewModel<SettingsViewModel>()
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    val strings = LocalAppStrings.current
     var showResetDialog by remember { mutableStateOf(false) }
+    var showLanguageDialog by remember { mutableStateOf(false) }
 
     if (showResetDialog) {
         AlertDialog(
             onDismissRequest = { showResetDialog = false },
-            title = { Text("Reset All Data") },
-            text = { Text("Are you sure you want to delete all habits and history permanently? This action cannot be undone.") },
+            title = { Text(strings.resetAllDataDialogTitle) },
+            text = { Text(strings.resetAllDataDialogMessage) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -52,12 +40,68 @@ fun SettingsScreen(
                         showResetDialog = false
                     }
                 ) {
-                    Text("Reset", color = Color.Red)
+                    Text(strings.reset, color = Color.Red)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showResetDialog = false }) {
-                    Text("Cancel")
+                    Text(strings.cancel)
+                }
+            }
+        )
+    }
+
+    if (showLanguageDialog) {
+        AlertDialog(
+            onDismissRequest = { showLanguageDialog = false },
+            title = { Text(strings.selectLanguage) },
+            text = {
+                Column {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                viewModel.onEvent(SettingsUiEvent.ChangeLanguage("en"))
+                                showLanguageDialog = false
+                            }
+                            .padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(
+                            selected = uiState.language == "en",
+                            onClick = {
+                                viewModel.onEvent(SettingsUiEvent.ChangeLanguage("en"))
+                                showLanguageDialog = false
+                            }
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text("English", color = Color.White)
+                    }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                viewModel.onEvent(SettingsUiEvent.ChangeLanguage("fr"))
+                                showLanguageDialog = false
+                            }
+                            .padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(
+                            selected = uiState.language == "fr",
+                            onClick = {
+                                viewModel.onEvent(SettingsUiEvent.ChangeLanguage("fr"))
+                                showLanguageDialog = false
+                            }
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text("Français", color = Color.White)
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showLanguageDialog = false }) {
+                    Text(strings.cancel)
                 }
             }
         )
@@ -89,7 +133,7 @@ fun SettingsScreen(
                 )
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    text = "Settings",
+                    text = strings.settings,
                     fontSize = 26.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color.White
@@ -100,7 +144,7 @@ fun SettingsScreen(
         }
 
         item {
-            SettingsSectionTitle("Preferences")
+            SettingsSectionTitle(strings.preferences)
         }
         item {
             Card(
@@ -110,17 +154,24 @@ fun SettingsScreen(
                 Column {
                     SettingsSwitchRow(
                         icon = TablerIcons.Outlined.Moon,
-                        title = "Dark Theme",
-                        subtitle = "Minimalist dark interface",
+                        title = strings.darkTheme,
+                        subtitle = strings.darkThemeSubtitle,
                         checked = uiState.isDarkMode,
                         onCheckedChange = { viewModel.onEvent(SettingsUiEvent.ToggleDarkMode(it)) }
+                    )
+                    HorizontalDivider(color = Color.Gray.copy(alpha = 0.25f))
+                    SettingsActionRow(
+                        icon = TablerIcons.Outlined.Settings,
+                        title = strings.language,
+                        subtitle = if (uiState.language == "fr") "Français" else "English",
+                        onClick = { showLanguageDialog = true }
                     )
                 }
             }
         }
 
         item {
-            SettingsSectionTitle("Notifications")
+            SettingsSectionTitle(strings.notifications)
         }
         item {
             Card(
@@ -130,26 +181,17 @@ fun SettingsScreen(
                 Column {
                     SettingsSwitchRow(
                         icon = TablerIcons.Outlined.Bell,
-                        title = "Daily Reminder",
-                        subtitle = "Get reminded to complete today's habits",
+                        title = strings.dailyReminder,
+                        subtitle = strings.dailyReminderSubtitle,
                         checked = uiState.isDailyReminderEnabled,
                         onCheckedChange = { viewModel.onEvent(SettingsUiEvent.ToggleDailyReminder(it)) }
                     )
-                   /* if (uiState.isDailyReminderEnabled) {
-                        HorizontalDivider(color = Color.Gray.copy(alpha = 0.25f))
-                        SettingsActionRow(
-                            icon = TablerIcons.Outlined.Clock,
-                            title = "Reminder Time",
-                            trailingText = uiState.reminderTimeText,
-                            onClick = { onEvent(SettingsUiEvent.ChangeReminderTimeClicked) }
-                        )
-                    }*/
                 }
             }
         }
 
         item {
-            SettingsSectionTitle("Data & Storage")
+            SettingsSectionTitle(strings.dataAndStorage)
         }
         item {
             Card(
@@ -157,11 +199,10 @@ fun SettingsScreen(
                 colors = CardDefaults.cardColors(containerColor = Color.DarkGray)
             ) {
                 Column {
-
                     SettingsActionRow(
                         icon = TablerIcons.Outlined.Trash,
-                        title = "Reset All Data",
-                        subtitle = "Delete all habits and history permanently",
+                        title = strings.resetAllData,
+                        subtitle = strings.resetAllDataSubtitle,
                         titleColor = Color.Red,
                         iconTint = Color.Red,
                         onClick = { showResetDialog = true }
@@ -178,7 +219,7 @@ fun SettingsScreen(
                 contentAlignment = Alignment.Center
             ) {
                 Text(
-                    text = "Habit Tracker • ${uiState.appVersion}",
+                    text = "${strings.appTitle} • ${uiState.appVersion}",
                     fontSize = 12.sp,
                     color = Color.Gray
                 )
@@ -286,16 +327,8 @@ private fun SettingsActionRow(
         if (trailingText != null) {
             Text(
                 text = trailingText,
-                color = Color(0xFF27C93F),
-                fontWeight = FontWeight.Bold,
+                color = Color.LightGray,
                 fontSize = 14.sp
-            )
-        } else {
-            Icon(
-                imageVector = TablerIcons.Outlined.ChevronRight,
-                contentDescription = null,
-                tint = Color.LightGray,
-                modifier = Modifier.size(20.dp)
             )
         }
     }
