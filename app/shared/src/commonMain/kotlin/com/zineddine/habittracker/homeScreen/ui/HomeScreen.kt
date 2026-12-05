@@ -3,6 +3,7 @@ package com.zineddine.habittracker.homeScreen.ui
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -73,55 +74,51 @@ fun HomeScreen(
         )
     }
 
-    Column(
+    LazyColumn(
         modifier = modifier
             .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
+        contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Column(
-            modifier = Modifier
-                .height(300.dp)
-                .fillMaxWidth()
-                .padding(24.dp)
-                .background(MaterialTheme.colorScheme.primary ,shape = MaterialTheme.shapes.medium),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
-        )
-        {
-            Text(
-                text = if(uiState.totalCount> 0) "${uiState.progressPercentage}%" else strings.noHabits,
-                fontSize = if(uiState.totalCount> 0) 60.sp else 24.sp,
-                color = getColorFromNum(uiState.progressPercentage)
-            )
-            Spacer(Modifier.height(16.dp))
-
-            Text(
-                text = "${uiState.completedCount}/${uiState.totalCount} ${strings.habitCompleted}",
-                color = Color.White
-            )
-
-        }
-        LazyColumn(
-            modifier = Modifier
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            items(uiState.habits){ habit ->
-                HabitCard(
-                    habit.name,
-                    habit.iconKey,
-                    habit.isCompletedToday,
-                    onDelete = {
-                        habitToDeleteId = habit.id
-                    },
-                    onCheck = {
-                    /*hiltViewModel.updateHabit(item,!item.isCompleted)*/
-                        viewModel.onEvent(HabitsUiEvent.ToggleHabit(habit.id))
-                    }
+        item {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        MaterialTheme.colorScheme.primary,
+                        shape = MaterialTheme.shapes.medium
+                    )
+                    .padding(24.dp),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = if(uiState.totalCount > 0) "${uiState.progressPercentage}%" else strings.noHabits,
+                    fontSize = if(uiState.totalCount > 0) 60.sp else 24.sp,
+                    color = getColorFromNum(uiState.progressPercentage),
+                )
+                Spacer(Modifier.height(16.dp))
+                Text(
+                    text = "${uiState.completedCount}/${uiState.totalCount} ${strings.habitCompleted}",
+                    color = Color.White
                 )
             }
-
         }
 
+        items(uiState.habits) { habit ->
+            HabitCard(
+                habit.name,
+                habit.iconKey,
+                habit.isCompletedToday,
+                onDelete = {
+                    habitToDeleteId = habit.id
+                },
+                onCheck = {
+                    viewModel.onEvent(HabitsUiEvent.ToggleHabit(habit.id))
+                }
+            )
+        }
     }
 }
 
