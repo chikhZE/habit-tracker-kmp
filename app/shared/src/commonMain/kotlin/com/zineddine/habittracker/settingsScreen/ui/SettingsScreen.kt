@@ -96,6 +96,26 @@ fun SettingsScreen(
                         Spacer(Modifier.width(8.dp))
                         Text("Français", color = MaterialTheme.colorScheme.onSurface)
                     }
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                viewModel.onEvent(SettingsUiEvent.ChangeLanguage("ar"))
+                                showLanguageDialog = false
+                            }
+                            .padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(
+                            selected = uiState.language == "ar",
+                            onClick = {
+                                viewModel.onEvent(SettingsUiEvent.ChangeLanguage("ar"))
+                                showLanguageDialog = false
+                            }
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text("العربية", color = MaterialTheme.colorScheme.onSurface)
+                    }
                 }
             },
             confirmButton = {
@@ -162,7 +182,7 @@ fun SettingsScreen(
                     SettingsActionRow(
                         icon = TablerIcons.Outlined.Settings,
                         title = strings.language,
-                        subtitle = if (uiState.language == "fr") "Français" else "English",
+                        subtitle =uiState.language,
                         onClick = { showLanguageDialog = true }
                     )
                 }

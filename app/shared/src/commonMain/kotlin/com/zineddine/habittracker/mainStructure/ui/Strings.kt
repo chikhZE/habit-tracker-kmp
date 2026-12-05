@@ -4,7 +4,8 @@ import androidx.compose.runtime.compositionLocalOf
 
 enum class AppLanguage(val code: String, val displayName: String) {
     ENGLISH("en", "English"),
-    FRENCH("fr", "Français")
+    FRENCH("fr", "Français"),
+    ARABIC("ar","العربية")
 }
 
 data class Strings(
@@ -123,9 +124,61 @@ val FrenchStrings = Strings(
     last7Days = "Les 7 derniers jours",
     selectLanguage = "Sélectionner la langue"
 )
+val ArabicStrings = Strings(
+    appTitle = "متتبع العادات",
+    home = "الرئيسية",
+    statistics = "الإحصائيات",
+    add = "إضافة",
+    settings = "الإعدادات",
+    habitName = "اسم العادة",
+    saveHabit = "حفظ العادة",
+    habitCompleted = "تم إكمال العادة",
+    noHabits = "لا توجد عادات حتى الآن",
+    deleteHabitTitle = "حذف العادة",
+    deleteHabitMessage = "هل أنت متأكد من رغبتك في حذف هذه العادة؟",
+    delete = "حذف",
+    cancel = "إلغاء",
+    preferences = "التفضيلات",
+    darkTheme = "الوضع الداكن",
+    darkThemeSubtitle = "واجهة داكنة بسيطة",
+    notifications = "الإشعارات",
+    dailyReminder = "تذكير يومي",
+    dailyReminderSubtitle = "احصل على تذكير لعاداتك اليومية",
+    dataAndStorage = "البيانات والتخزين",
+    resetAllData = "إعادة تعيين جميع البيانات",
+    resetAllDataSubtitle = "حذف جميع العادات والسجل نهائياً",
+    resetAllDataDialogTitle = "إعادة تعيين جميع البيانات",
+    resetAllDataDialogMessage = "هل أنت متأكد من رغبتك في حذف جميع العادات والسجل نهائياً؟ لا يمكن التراجع عن هذا الإجراء.",
+    reset = "إعادة تعيين",
+    language = "اللغة",
+    languageSubtitle = "اختر لغتك المفضلة",
+    performanceHighlights = "أبرز نقاط الأداء",
+    currentStreak = "السلسلة الحالية",
+    longestStreak = "أطول سلسلة",
+    totalCompleted = "إجمالي المكتمل",
+    performerHabits = "العادات الأكثر التزاماً",
+    days = "أيام",
+    overallAdherence = "الالتزام العام بالعادات",
+    last7Days = "آخر 7 أيام",
+    selectLanguage = "اختر اللغة"
+)
 
 fun getStrings(languageCode: String): Strings {
-    return if (languageCode == "fr") FrenchStrings else EnglishStrings
+    var chosenString = EnglishStrings
+    when(languageCode) {
+        "fr" -> {
+            chosenString = FrenchStrings
+        }
+        "en" -> {
+            chosenString = EnglishStrings
+
+        }
+        "ar" -> {
+            chosenString = ArabicStrings
+
+        }
+    }
+    return chosenString
 }
 
 val LocalAppStrings = compositionLocalOf { EnglishStrings }
