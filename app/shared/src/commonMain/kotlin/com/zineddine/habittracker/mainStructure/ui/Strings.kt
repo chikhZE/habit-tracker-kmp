@@ -44,7 +44,15 @@ data class Strings(
     val days: String,
     val overallAdherence: String,
     val last7Days: String,
-    val selectLanguage: String
+    val selectLanguage: String,
+    val templateReadPages: String,
+    val templateMorningWorkout: String,
+    val templateDrinkWater: String,
+    val templateCodeHour: String,
+    val templateSleepEarly: String,
+    val habitNamePlaceholder: String,
+    val habitIcon: String,
+    val quickTemplates: String
 )
 
 val EnglishStrings = Strings(
@@ -83,7 +91,15 @@ val EnglishStrings = Strings(
     days = "Days",
     overallAdherence = "Overall Habit Adherence",
     last7Days = "Last 7 Days",
-    selectLanguage = "Select Language"
+    selectLanguage = "Select Language",
+    templateReadPages = "Read 15 pages",
+    templateMorningWorkout = "Morning workout",
+    templateDrinkWater = "Drink 2.5L water",
+    templateCodeHour = "Code 1 hour",
+    templateSleepEarly = "Sleep early",
+    habitNamePlaceholder = "ex: Wake Up Early",
+    habitIcon = "Habit icon",
+    quickTemplates = "Quick Templates"
 )
 
 val FrenchStrings = Strings(
@@ -122,7 +138,15 @@ val FrenchStrings = Strings(
     days = "Jours",
     overallAdherence = "Adhérence globale aux habitudes",
     last7Days = "Les 7 derniers jours",
-    selectLanguage = "Sélectionner la langue"
+    selectLanguage = "Sélectionner la langue",
+    templateReadPages = "Lire 15 pages",
+    templateMorningWorkout = "Entraînement matinal",
+    templateDrinkWater = "Boire 2.5L d'eau",
+    templateCodeHour = "Coder 1 heure",
+    templateSleepEarly = "Se coucher tôt",
+    habitNamePlaceholder = "ex: Se lever tôt",
+    habitIcon = "Icône de l'habitude",
+    quickTemplates = "Modèles rapides"
 )
 val ArabicStrings = Strings(
     appTitle = "متتبع العادات",
@@ -160,7 +184,15 @@ val ArabicStrings = Strings(
     days = "أيام",
     overallAdherence = "الالتزام العام بالعادات",
     last7Days = "آخر 7 أيام",
-    selectLanguage = "اختر اللغة"
+    selectLanguage = "اختر اللغة",
+    templateReadPages = "قراءة 15 صفحة",
+    templateMorningWorkout = "تمرين الصباح",
+    templateDrinkWater = "شرب 2.5 لتر ماء",
+    templateCodeHour = "البرمجة لمدة ساعة",
+    templateSleepEarly = "النوم مبكراً",
+    habitNamePlaceholder = "مثال: الاستيقاظ مبكراً",
+    habitIcon = "أيقونة العادة",
+    quickTemplates = "قوالب سريعة"
 )
 
 fun getStrings(languageCode: String): Strings {

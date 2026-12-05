@@ -64,30 +64,30 @@ fun AddScreen(
     var selectedIconIndex by remember { mutableStateOf(0) }
     var habitNameValue by remember { mutableStateOf("") }
 
-    val templates = remember {
+    val templates = remember(strings) {
         listOf(
             HabitTemplate(
-                name = "Read 15 pages",
+                name = strings.templateReadPages,
                 icon = TablerIcons.Outlined.Book,
                 iconIndex = 2
             ),
             HabitTemplate(
-                name = "Morning workout",
+                name = strings.templateMorningWorkout,
                 icon = TablerIcons.Outlined.Barbell,
                 iconIndex = 3
             ),
             HabitTemplate(
-                name = "Drink 2.5L water",
+                name = strings.templateDrinkWater,
                 icon = TablerIcons.Outlined.Droplet,
                 iconIndex = 0
             ),
             HabitTemplate(
-                name = "Code 1 hour",
+                name = strings.templateCodeHour,
                 icon = TablerIcons.Outlined.Code,
                 iconIndex = 8
             ),
             HabitTemplate(
-                name = "Sleep early",
+                name = strings.templateSleepEarly,
                 icon = TablerIcons.Outlined.Moon,
                 iconIndex = 48
             )
@@ -107,7 +107,7 @@ fun AddScreen(
         OutlinedTextField(
             value = habitNameValue,
             onValueChange = { newV -> habitNameValue = newV },
-            placeholder = { Text("ex: Wake Up Early") },
+            placeholder = { Text(strings.habitNamePlaceholder) },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
@@ -115,7 +115,7 @@ fun AddScreen(
         Spacer(Modifier.height(16.dp))
 
         Text(
-            text = "Habit icon",
+            text = strings.habitIcon,
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(Modifier.height(8.dp))
@@ -157,7 +157,7 @@ fun AddScreen(
         Spacer(Modifier.height(16.dp))
 
         Text(
-            text = "Quick Templates",
+            text = strings.quickTemplates,
             fontWeight = FontWeight.Medium,
             modifier = Modifier.fillMaxWidth()
         )
