@@ -1,13 +1,11 @@
 package com.zineddine.habittracker.settingsScreen.data
 
-import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.stringPreferencesKey
+import com.zineddine.habittracker.mainStructure.data.HabitDao
+import com.zineddine.habittracker.mainStructure.data.SettingsEntity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -15,29 +13,20 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 class SettingsRepository(
-    private val dataStore: DataStore<Preferences>
+    private val dao: HabitDao
 ) {
-    private object PreferencesKeys {
-        val DARK_MODE = booleanPreferencesKey("dark_mode")
-        val LANGUAGE = stringPreferencesKey("language")
-    }
+    private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 
-    private val scope = CoroutineScope(Dispatchers.IO)
-
-    val isDarkMode: StateFlow<Boolean> = dataStore.data
-        .map { preferences ->
-            preferences[PreferencesKeys.DARK_MODE] ?: true
-        }
+    val isDarkMode: StateFlow<Boolean> = dao.observeSettings()
+        .map { it?.isDarkMode ?: true }
         .stateIn(
             scope = scope,
             started = SharingStarted.Eagerly,
             initialValue = true
         )
 
-    val language: StateFlow<String> = dataStore.data
-        .map { preferences ->
-            preferences[PreferencesKeys.LANGUAGE] ?: "en"
-        }
+    val language: StateFlow<String> = dao.observeSettings()
+        .map { it?.language ?: "en" }
         .stateIn(
             scope = scope,
             started = SharingStarted.Eagerly,
@@ -46,16 +35,22 @@ class SettingsRepository(
 
     fun setDarkMode(enabled: Boolean) {
         scope.launch {
-            dataStore.edit { preferences ->
-                preferences[PreferencesKeys.DARK_MODE] = enabled
+            try {
+                val current = dao.getSettings() ?: SettingsEntity()
+                dao.upsertSettings(current.copy(isDarkMode = enabled))
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
         }
     }
 
     fun setLanguage(lang: String) {
         scope.launch {
-            dataStore.edit { preferences ->
-                preferences[PreferencesKeys.LANGUAGE] = lang
+            try {
+                val current = dao.getSettings() ?: SettingsEntity()
+                dao.upsertSettings(current.copy(language = lang))
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
         }
     }

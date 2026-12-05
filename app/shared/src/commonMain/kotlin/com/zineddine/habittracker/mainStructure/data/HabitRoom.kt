@@ -48,6 +48,13 @@ data class HabitCompletionEntity(
 )
 
 
+@Entity(tableName = "app_settings")
+data class SettingsEntity(
+    @PrimaryKey val id: Int = 1,
+    val isDarkMode: Boolean = true,
+    val language: String = "en"
+)
+
 @Dao
 interface HabitDao {
     @Query("SELECT * FROM habits ORDER BY createdDateEpochDays ASC, name ASC")
@@ -80,6 +87,15 @@ interface HabitDao {
     @Query("DELETE FROM habits")
     suspend fun deleteAllHabits()
 
+    @Query("SELECT * FROM app_settings WHERE id = 1 LIMIT 1")
+    fun observeSettings(): Flow<SettingsEntity?>
+
+    @Query("SELECT * FROM app_settings WHERE id = 1 LIMIT 1")
+    suspend fun getSettings(): SettingsEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertSettings(settings: SettingsEntity)
+
     @Transaction
     suspend fun clearAllData() {
         deleteAllCompletions()
@@ -88,8 +104,8 @@ interface HabitDao {
 }
 
 @Database(
-    entities = [HabitEntity::class, HabitCompletionEntity::class],
-    version = 1
+    entities = [HabitEntity::class, HabitCompletionEntity::class, SettingsEntity::class],
+    version = 2
 )
 @ConstructedBy(HabitDatabaseConstructor::class)
 abstract class HabitDatabase : RoomDatabase() {

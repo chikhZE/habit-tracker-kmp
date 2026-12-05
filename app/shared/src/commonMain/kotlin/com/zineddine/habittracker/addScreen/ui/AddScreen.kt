@@ -42,13 +42,11 @@ import androidx.compose.ui.unit.sp
 import com.zineddine.habittracker.mainStructure.data.habitIcons
 import com.zineddine.habittracker.mainStructure.ui.LocalAppStrings
 import dev.seyfarth.tablericons.TablerIcons
-import dev.seyfarth.tablericons.outlined.Apple
 import dev.seyfarth.tablericons.outlined.Barbell
 import dev.seyfarth.tablericons.outlined.Book
 import dev.seyfarth.tablericons.outlined.Code
 import dev.seyfarth.tablericons.outlined.Droplet
 import dev.seyfarth.tablericons.outlined.Moon
-import dev.seyfarth.tablericons.outlined.Run
 import org.koin.compose.viewmodel.koinViewModel
 
 data class HabitTemplate(

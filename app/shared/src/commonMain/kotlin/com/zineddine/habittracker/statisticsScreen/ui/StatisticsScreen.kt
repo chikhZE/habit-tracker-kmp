@@ -2,6 +2,7 @@ package com.zineddine.habittracker.statisticsScreen.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -39,8 +40,6 @@ import dev.seyfarth.tablericons.filled.Trophy
 import dev.seyfarth.tablericons.outlined.Checkbox
 import org.koin.compose.viewmodel.koinViewModel
 
-
-
 @Composable
 fun StatisticsScreen(
     modifier: Modifier = Modifier,
@@ -48,8 +47,12 @@ fun StatisticsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val strings = LocalAppStrings.current
+    val chartPoints = uiState.last7DaysPoints
+
     LazyColumn(
-        modifier = modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
+        modifier = modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
@@ -57,7 +60,10 @@ fun StatisticsScreen(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.primary, shape = MaterialTheme.shapes.medium)
+                    .background(
+                        MaterialTheme.colorScheme.primary,
+                        shape = MaterialTheme.shapes.medium
+                    )
                     .padding(24.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
@@ -81,6 +87,13 @@ fun StatisticsScreen(
                     color = Color.White
                 )
             }
+        }
+
+        item {
+            Last7DaysChartCard(
+                title = "${strings.last7Days} Trend",
+                points = chartPoints
+            )
         }
 
         item {
@@ -114,6 +127,7 @@ fun StatisticsScreen(
                 )
             }
         }
+
         item {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -151,6 +165,75 @@ fun StatisticsScreen(
 }
 
 @Composable
+fun Last7DaysChartCard(
+    title: String,
+    points: List<SevenDayPoint>,
+    modifier: Modifier = Modifier
+) {
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp)
+        ) {
+            Text(
+                text = title,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(16.dp))
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(150.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Bottom
+            ) {
+                points.forEach { point ->
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Bottom,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = "${point.completionPercent.toInt()}%",
+                            fontSize = 10.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                            modifier = Modifier.padding(bottom = 4.dp)
+                        )
+                        Box(
+                            modifier = Modifier
+                                .width(22.dp)
+                                .height((90 * (point.completionPercent / 100f)).coerceAtLeast(8f).dp)
+                                .background(
+                                    color = getColorFromNum(point.completionPercent.toInt()),
+                                    shape = MaterialTheme.shapes.small
+                                )
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            text = point.dayLabel,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 fun StatCard(
     title: String,
     value: String,
@@ -160,11 +243,16 @@ fun StatCard(
 ) {
     Card(
         modifier = modifier,
-        colors = CardDefaults.cardColors(containerColor = Color.DarkGray),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+        ),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Column(
-            modifier = Modifier.padding(16.dp).fillMaxWidth(),
+            modifier = Modifier
+                .padding(16.dp)
+                .fillMaxWidth(),
             horizontalAlignment = Alignment.Start
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -177,7 +265,7 @@ fun StatCard(
                 Spacer(Modifier.width(8.dp))
                 Text(
                     text = title,
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Medium
                 )
@@ -185,7 +273,7 @@ fun StatCard(
             Spacer(Modifier.height(12.dp))
             Text(
                 text = value,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -197,10 +285,15 @@ fun StatCard(
 fun TopHabitItemCard(habit: HabitStatsItem) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = Color.DarkGray)
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
@@ -212,7 +305,7 @@ fun TopHabitItemCard(habit: HabitStatsItem) {
             Spacer(Modifier.width(12.dp))
             Text(
                 text = habit.name,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.weight(1f),
                 fontSize = 16.sp
             )

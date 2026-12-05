@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Clock
@@ -21,7 +22,10 @@ data class HabitStatsItem(
     val completionRate: Int
 )
 
-
+data class SevenDayPoint(
+    val dayLabel: String,
+    val completionPercent: Float
+)
 
 data class StatisticsUiState(
     val periodSummary: String = "Last 7 Days",
@@ -29,9 +33,9 @@ data class StatisticsUiState(
     val longestStreak: Int = 0,
     val totalCompletions: Int = 0,
     val overallAdherence: Int = 0,
-    val topHabits: List<HabitStatsItem> = emptyList()
+    val topHabits: List<HabitStatsItem> = emptyList(),
+    val last7DaysPoints: List<SevenDayPoint> = emptyList()
 )
-
 
 class StatisticsViewModel(
     private val dao: HabitDao
@@ -52,6 +56,31 @@ class StatisticsViewModel(
         habits: List<HabitEntity>,
         completions: List<HabitCompletionEntity>
     ): StatisticsUiState {
+        val todayEpoch = Clock.System.now()
+            .toLocalDateTime(TimeZone.currentSystemDefault())
+            .date
+            .toEpochDays()
+            .toInt()
+
+        val completionsByDate = completions.groupBy { it.completedDateEpochDays }
+
+        val last7DaysPoints = (6 downTo 0).map { daysAgo ->
+            val targetEpoch = todayEpoch - daysAgo
+            val instant = Instant.fromEpochMilliseconds(targetEpoch.toLong() * 24 * 60 * 60 * 1000)
+            val localDate = instant.toLocalDateTime(TimeZone.currentSystemDefault()).date
+            val dayLabel = localDate.dayOfWeek.name.lowercase().replaceFirstChar { it.uppercase() }.take(3)
+
+            val activeHabits = habits.filter { it.createdDateEpochDays <= targetEpoch }
+            val completedHabitIds = completionsByDate[targetEpoch]?.map { it.habitId }?.toSet() ?: emptySet()
+
+            val activeCount = activeHabits.size
+            val completedCount = activeHabits.count { it.id in completedHabitIds }
+
+            val percent = if (activeCount == 0) 0f else ((completedCount * 100f) / activeCount).coerceIn(0f, 100f)
+
+            SevenDayPoint(dayLabel = dayLabel, completionPercent = percent)
+        }
+
         if (habits.isEmpty()) {
             return StatisticsUiState(
                 periodSummary = "All Time",
@@ -59,15 +88,10 @@ class StatisticsViewModel(
                 longestStreak = 0,
                 totalCompletions = 0,
                 overallAdherence = 0,
-                topHabits = emptyList()
+                topHabits = emptyList(),
+                last7DaysPoints = last7DaysPoints
             )
         }
-
-        val todayEpoch = Clock.System.now()
-            .toLocalDateTime(TimeZone.currentSystemDefault())
-            .date
-            .toEpochDays()
-            .toInt()
 
         val completionsByHabit = completions.groupBy { it.habitId }
         val activeDays = completions.map { it.completedDateEpochDays }.toSet()
@@ -113,7 +137,8 @@ class StatisticsViewModel(
             longestStreak = longestStreak,
             totalCompletions = completions.size,
             overallAdherence = overallAdherence,
-            topHabits = topHabits
+            topHabits = topHabits,
+            last7DaysPoints = last7DaysPoints
         )
     }
 

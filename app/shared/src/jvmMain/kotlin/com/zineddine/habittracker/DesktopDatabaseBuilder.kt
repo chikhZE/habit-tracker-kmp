@@ -6,7 +6,8 @@ import com.zineddine.habittracker.mainStructure.data.HabitDatabase
 import java.io.File
 
 fun getDesktopDatabaseBuilder(): RoomDatabase.Builder<HabitDatabase> {
-    val appDir = File(System.getProperty("user.home"), ".habit_tracker")
+    val appData = System.getenv("APPDATA") ?: System.getProperty("user.home")
+    val appDir = File(appData, "HabitTracker")
     if (!appDir.exists()) {
         appDir.mkdirs()
     }

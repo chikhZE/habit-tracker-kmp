@@ -15,7 +15,7 @@ data class SettingsUiState(
     val reminderTimeText: String = "08:00 PM",
     val confirmBeforeDelete: Boolean = true,
     val syncStatusText: String = "Offline Mode (Local SQLite)",
-    val appVersion: String = "v1.0.0",
+    val appVersion: String = "v1.0.2",
     val language: String = "en"
 )
 
@@ -40,6 +40,11 @@ class SettingsViewModel(
     val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
 
     init {
+        viewModelScope.launch {
+            settingsRepository.isDarkMode.collect { darkMode ->
+                _uiState.update { it.copy(isDarkMode = darkMode) }
+            }
+        }
         viewModelScope.launch {
             settingsRepository.language.collect { lang ->
                 _uiState.update { it.copy(language = lang) }

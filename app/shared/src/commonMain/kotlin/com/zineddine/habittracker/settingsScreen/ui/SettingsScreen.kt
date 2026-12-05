@@ -50,7 +50,6 @@ fun SettingsScreen(
             }
         )
     }
-
     if (showLanguageDialog) {
         AlertDialog(
             onDismissRequest = { showLanguageDialog = false },
@@ -75,7 +74,7 @@ fun SettingsScreen(
                             }
                         )
                         Spacer(Modifier.width(8.dp))
-                        Text("English", color = Color.White)
+                        Text("English", color = MaterialTheme.colorScheme.onSurface)
                     }
                     Row(
                         modifier = Modifier
@@ -95,7 +94,7 @@ fun SettingsScreen(
                             }
                         )
                         Spacer(Modifier.width(8.dp))
-                        Text("Français", color = Color.White)
+                        Text("Français", color = MaterialTheme.colorScheme.onSurface)
                     }
                 }
             },
@@ -149,7 +148,7 @@ fun SettingsScreen(
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = Color.DarkGray)
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
             ) {
                 Column {
                     SettingsSwitchRow(
@@ -176,7 +175,7 @@ fun SettingsScreen(
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = Color.DarkGray)
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
             ) {
                 Column {
                     SettingsSwitchRow(
@@ -196,7 +195,7 @@ fun SettingsScreen(
         item {
             Card(
                 modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = Color.DarkGray)
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
             ) {
                 Column {
                     SettingsActionRow(
@@ -264,13 +263,13 @@ private fun SettingsSwitchRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
-                color = Color.White,
+                color = MaterialTheme.colorScheme.onSurface,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Medium
             )
             Text(
                 text = subtitle,
-                color = Color.LightGray,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 12.sp
             )
         }
@@ -291,7 +290,7 @@ private fun SettingsActionRow(
     title: String,
     subtitle: String? = null,
     trailingText: String? = null,
-    titleColor: Color = Color.White,
+    titleColor: Color = MaterialTheme.colorScheme.onSurface,
     iconTint: Color = Color(0xFF27C93F),
     onClick: () -> Unit
 ) {
@@ -319,7 +318,7 @@ private fun SettingsActionRow(
             if (subtitle != null) {
                 Text(
                     text = subtitle,
-                    color = Color.LightGray,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 12.sp
                 )
             }
@@ -327,7 +326,7 @@ private fun SettingsActionRow(
         if (trailingText != null) {
             Text(
                 text = trailingText,
-                color = Color.LightGray,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 14.sp
             )
         }

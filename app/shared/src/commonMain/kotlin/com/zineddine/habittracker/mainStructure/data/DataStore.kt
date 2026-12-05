@@ -9,5 +9,5 @@ internal const val DATA_STORE_FILE_NAME = "habit_settings.preferences_pb"
 
 fun createDataStore(producePath: () -> String): DataStore<Preferences> =
     PreferenceDataStoreFactory.createWithPath(
-        produceFile = { producePath().toPath() }
+        produceFile = { producePath().replace('\\', '/').toPath() }
     )
