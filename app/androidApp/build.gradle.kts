@@ -16,6 +16,7 @@ dependencies {
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.room.ktx)
+    implementation(libs.firebase.firestore)
     implementation(libs.koin.core)
     implementation(libs.koin.android)
 

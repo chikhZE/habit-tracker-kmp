@@ -108,7 +108,8 @@ private fun parseUserJson(json: String): UserAccount {
         val pattern = "\"$key\"\\s*:\\s*(?:\"([^\"]*)\"|null)".toRegex()
         val match = pattern.find(json) ?: return null
         val value = match.groupValues[1]
-        return if (value.equals("null", ignoreCase = true)) null else value
+        if (value.equals("null", ignoreCase = true) || value.isBlank()) return null
+        return value.replace("\\/", "/").replace("\\\"", "\"").replace("\\\\", "\\")
     }
 
     val uid = extract("uid") ?: throw IllegalArgumentException("Missing uid in callback payload")

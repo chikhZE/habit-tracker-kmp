@@ -15,6 +15,7 @@ import kotlinx.coroutines.launch
 class SettingsRepository(
     private val dao: HabitDao
 ) {
+
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 
     val isDarkMode: StateFlow<Boolean> = dao.observeSettings()
@@ -54,4 +55,7 @@ class SettingsRepository(
             }
         }
     }
+
+
+    //val db = FirebaseFirestore.getInstance()
 }
