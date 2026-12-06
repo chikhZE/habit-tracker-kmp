@@ -12,7 +12,28 @@
           "package_name": "com.zineddine.habittracker"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "148090130454-d8isktlk4u87g417kv2ea4tnfp886sbr.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.zineddine.habittracker",
+            "certificate_hash": "06da337af0bc0432215c1fbf70eef8fbfa46bf86"
+          }
+        },
+        {
+          "client_id": "148090130454-plnvuii2ufutoo54udr3qto5dormjifm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.zineddine.habittracker",
+            "certificate_hash": "ac25703451c5d337783701c6f2a9c187ae66f54b"
+          }
+        },
+        {
+          "client_id": "148090130454-74hv7e0vuinheid3d69nevlj4cu4fg78.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyCVJzB_tTuHqyFhHkFsucHtNkrhFiZ-Neg"
@@ -20,7 +41,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "148090130454-74hv7e0vuinheid3d69nevlj4cu4fg78.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

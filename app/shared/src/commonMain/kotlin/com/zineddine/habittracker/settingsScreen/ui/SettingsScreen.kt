@@ -19,6 +19,14 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.ui.text.style.TextOverflow
 import org.koin.compose.viewmodel.koinViewModel
 import com.zineddine.habittracker.mainStructure.ui.LocalAppStrings
+import com.zineddine.habittracker.mainStructure.data.UserAccount
+import com.zineddine.habittracker.mainStructure.data.signInWithGooglePlatform
+import com.zineddine.habittracker.mainStructure.data.getCurrentUser
+import com.zineddine.habittracker.mainStructure.data.signOutFirebase
+import com.zineddine.habittracker.mainStructure.data.rememberPlatformContext
+import kotlinx.coroutines.launch
+import coil3.compose.AsyncImage
+import androidx.compose.ui.layout.ContentScale
 import dev.seyfarth.tablericons.TablerIcons
 import dev.seyfarth.tablericons.outlined.*
 
@@ -364,20 +372,46 @@ private fun SettingsActionRow(
 
 
 
-data class MockUserAccount(
-    val name: String,
-    val email: String,
-    val photoUrl: String? = null
-)
-
 @Composable
 fun AccountSyncCard(
     modifier: Modifier = Modifier
 ) {
-    // Mock State لتجربة التصميم مباشرة في الواجهة
-    var currentUser by remember { mutableStateOf<MockUserAccount?>(null) }
-    var lastSyncedText by remember { mutableStateOf("Never synced") }
+    val strings = LocalAppStrings.current
+    val platformContext = rememberPlatformContext()
+    val coroutineScope = rememberCoroutineScope()
+
+    var currentUser by remember { mutableStateOf(getCurrentUser()) }
+    var lastSyncedText by remember { mutableStateOf(strings.neverSynced) }
     var isSyncing by remember { mutableStateOf(false) }
+    var isLoading by remember { mutableStateOf(false) }
+    var errorMessage by remember { mutableStateOf<String?>(null) }
+    var showLogoutDialog by remember { mutableStateOf(false) }
+
+    if (showLogoutDialog) {
+        AlertDialog(
+            onDismissRequest = { showLogoutDialog = false },
+            title = { Text(strings.logoutDialogTitle) },
+            text = { Text(strings.logoutDialogMessage) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        signOutFirebase()
+                        currentUser = null
+                        errorMessage = null
+                        lastSyncedText = strings.neverSynced
+                        showLogoutDialog = false
+                    }
+                ) {
+                    Text(strings.logout, color = Color.Red)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showLogoutDialog = false }) {
+                    Text(strings.cancel)
+                }
+            }
+        )
+    }
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -389,7 +423,6 @@ fun AccountSyncCard(
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         if (currentUser == null) {
-            // الحالة 1: المستخدم غير مسجل الدخول
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -397,14 +430,14 @@ fun AccountSyncCard(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "Cloud Backup & Sync",
+                    text = strings.cloudBackupTitle,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    text = "Sign in to back up your habits and restore them on another device.",
+                    text = strings.cloudBackupSubtitle,
                     fontSize = 13.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f)
                 )
@@ -412,32 +445,57 @@ fun AccountSyncCard(
 
                 Button(
                     onClick = {
-                        currentUser = MockUserAccount(
-                            name = "Zineddine Chikh Touami",
-                            email = "zineddine.dev@gmail.com"
-                        )
+                        isLoading = true
+                        errorMessage = null
+                        coroutineScope.launch {
+                            val result = signInWithGooglePlatform(platformContext)
+                            result.onSuccess { user ->
+                                currentUser = user
+                                isLoading = false
+                            }.onFailure { error ->
+                                errorMessage = error.message ?: "Sign-in failed"
+                                isLoading = false
+                            }
+                        }
                     },
+                    enabled = !isLoading,
                     modifier = Modifier.fillMaxWidth(),
                     shape = MaterialTheme.shapes.small,
                     contentPadding = PaddingValues(vertical = 12.dp, horizontal = 16.dp)
                 ) {
-                    Icon(
-                        imageVector = TablerIcons.Outlined.BrandGoogle,
-                        contentDescription = null,
-                        modifier = Modifier.size(20.dp),
-                        tint = Color.White
-                    )
-                    Spacer(Modifier.width(10.dp))
+                    if (isLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(20.dp),
+                            color = Color.White,
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Icon(
+                            imageVector = TablerIcons.Outlined.BrandGoogle,
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp),
+                            tint = Color.White
+                        )
+                        Spacer(Modifier.width(10.dp))
+                        Text(
+                            text = strings.loginWithGoogle,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = Color.White
+                        )
+                    }
+                }
+
+                if (errorMessage != null) {
+                    Spacer(Modifier.height(8.dp))
                     Text(
-                        text = "Login using Google",
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = Color.White
+                        text = errorMessage!!,
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.error
                     )
                 }
             }
         } else {
-            // الحالة 2: المستخدم مسجل الدخول
             val user = currentUser!!
             Column(
                 modifier = Modifier
@@ -455,19 +513,30 @@ fun AccountSyncCard(
                             .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(
-                            imageVector = TablerIcons.Outlined.User,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(28.dp)
-                        )
+                        if (!user.photoUrl.isNullOrBlank()) {
+                            AsyncImage(
+                                model = user.photoUrl,
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .clip(CircleShape)
+                            )
+                        } else {
+                            Icon(
+                                imageVector = TablerIcons.Outlined.User,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(28.dp)
+                            )
+                        }
                     }
 
                     Spacer(Modifier.width(12.dp))
 
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = user.name,
+                            text = user.displayName ?: strings.userDefaultName,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -476,7 +545,7 @@ fun AccountSyncCard(
                         )
                         Spacer(Modifier.height(2.dp))
                         Text(
-                            text = user.email,
+                            text = user.email ?: "",
                             fontSize = 13.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
                             maxLines = 1,
@@ -484,7 +553,7 @@ fun AccountSyncCard(
                         )
                         Spacer(Modifier.height(4.dp))
                         Text(
-                            text = "Last synced: $lastSyncedText",
+                            text = "${strings.lastSynced}: $lastSyncedText",
                             fontSize = 12.sp,
                             color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f)
                         )
@@ -500,7 +569,7 @@ fun AccountSyncCard(
                     Button(
                         onClick = {
                             isSyncing = false
-                            lastSyncedText = "06 Dec 2026, 10:15"
+                            lastSyncedText = strings.justNow
                         },
                         modifier = Modifier.weight(1f),
                         shape = MaterialTheme.shapes.small,
@@ -524,15 +593,14 @@ fun AccountSyncCard(
                         }
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            text = "Sync",
+                            text = strings.sync,
                             fontWeight = FontWeight.SemiBold
                         )
                     }
 
                     Button(
                         onClick = {
-                            currentUser = null
-                            lastSyncedText = "Never synced"
+                            showLogoutDialog = true
                         },
                         modifier = Modifier.weight(1f),
                         shape = MaterialTheme.shapes.small,
@@ -548,7 +616,7 @@ fun AccountSyncCard(
                         )
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            text = "Log out",
+                            text = strings.logout,
                             fontWeight = FontWeight.SemiBold
                         )
                     }

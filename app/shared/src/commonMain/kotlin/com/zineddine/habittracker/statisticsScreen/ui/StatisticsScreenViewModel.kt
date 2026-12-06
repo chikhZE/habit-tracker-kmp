@@ -23,6 +23,7 @@ data class HabitStatsItem(
 )
 
 data class SevenDayPoint(
+    val dayOfWeek: kotlinx.datetime.DayOfWeek,
     val dayLabel: String,
     val completionPercent: Float
 )
@@ -68,7 +69,8 @@ class StatisticsViewModel(
             val targetEpoch = todayEpoch - daysAgo
             val instant = Instant.fromEpochMilliseconds(targetEpoch.toLong() * 24 * 60 * 60 * 1000)
             val localDate = instant.toLocalDateTime(TimeZone.currentSystemDefault()).date
-            val dayLabel = localDate.dayOfWeek.name.lowercase().replaceFirstChar { it.uppercase() }.take(3)
+            val dayOfWeek = localDate.dayOfWeek
+            val dayLabel = dayOfWeek.name.lowercase().replaceFirstChar { it.uppercase() }.take(3)
 
             val activeHabits = habits.filter { it.createdDateEpochDays <= targetEpoch }
             val completedHabitIds = completionsByDate[targetEpoch]?.map { it.habitId }?.toSet() ?: emptySet()
@@ -78,7 +80,7 @@ class StatisticsViewModel(
 
             val percent = if (activeCount == 0) 0f else ((completedCount * 100f) / activeCount).coerceIn(0f, 100f)
 
-            SevenDayPoint(dayLabel = dayLabel, completionPercent = percent)
+            SevenDayPoint(dayOfWeek = dayOfWeek, dayLabel = dayLabel, completionPercent = percent)
         }
 
         if (habits.isEmpty()) {

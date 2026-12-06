@@ -1,6 +1,7 @@
 package com.zineddine.habittracker.mainStructure.ui
 
 import androidx.compose.runtime.compositionLocalOf
+import kotlinx.datetime.DayOfWeek
 
 enum class AppLanguage(val code: String, val displayName: String) {
     ENGLISH("en", "English"),
@@ -52,7 +53,25 @@ data class Strings(
     val templateSleepEarly: String,
     val habitNamePlaceholder: String,
     val habitIcon: String,
-    val quickTemplates: String
+    val quickTemplates: String,
+    val cloudBackupTitle: String,
+    val cloudBackupSubtitle: String,
+    val loginWithGoogle: String,
+    val logout: String,
+    val logoutDialogTitle: String,
+    val logoutDialogMessage: String,
+    val sync: String,
+    val lastSynced: String,
+    val neverSynced: String,
+    val justNow: String,
+    val userDefaultName: String,
+    val mon: String,
+    val tue: String,
+    val wed: String,
+    val thu: String,
+    val fri: String,
+    val sat: String,
+    val sun: String
 )
 
 val EnglishStrings = Strings(
@@ -99,7 +118,25 @@ val EnglishStrings = Strings(
     templateSleepEarly = "Sleep early",
     habitNamePlaceholder = "ex: Wake Up Early",
     habitIcon = "Habit icon",
-    quickTemplates = "Quick Templates"
+    quickTemplates = "Quick Templates",
+    cloudBackupTitle = "Cloud Backup & Sync",
+    cloudBackupSubtitle = "Sign in to back up your habits and restore them on another device.",
+    loginWithGoogle = "Login using Google",
+    logout = "Log out",
+    logoutDialogTitle = "Confirm Logout",
+    logoutDialogMessage = "Are you sure you want to log out from your Google account?",
+    sync = "Sync",
+    lastSynced = "Last synced",
+    neverSynced = "Never synced",
+    justNow = "Just now",
+    userDefaultName = "Google User",
+    mon = "Mon",
+    tue = "Tue",
+    wed = "Wed",
+    thu = "Thu",
+    fri = "Fri",
+    sat = "Sat",
+    sun = "Sun"
 )
 
 val FrenchStrings = Strings(
@@ -146,8 +183,27 @@ val FrenchStrings = Strings(
     templateSleepEarly = "Se coucher tôt",
     habitNamePlaceholder = "ex: Se lever tôt",
     habitIcon = "Icône de l'habitude",
-    quickTemplates = "Modèles rapides"
+    quickTemplates = "Modèles rapides",
+    cloudBackupTitle = "Sauvegarde et Synchro Cloud",
+    cloudBackupSubtitle = "Connectez-vous pour sauvegarder vos habitudes et les restaurer sur un autre appareil.",
+    loginWithGoogle = "Se connecter avec Google",
+    logout = "Se déconnecter",
+    logoutDialogTitle = "Confirmer la déconnexion",
+    logoutDialogMessage = "Êtes-vous sûr de vouloir vous déconnecter de votre compte Google ?",
+    sync = "Synchroniser",
+    lastSynced = "Dernière synchro",
+    neverSynced = "Jamais synchronisé",
+    justNow = "À l'instant",
+    userDefaultName = "Utilisateur Google",
+    mon = "Lun",
+    tue = "Mar",
+    wed = "Mer",
+    thu = "Jeu",
+    fri = "Ven",
+    sat = "Sam",
+    sun = "Dim"
 )
+
 val ArabicStrings = Strings(
     appTitle = "متتبع العادات",
     home = "الرئيسية",
@@ -192,8 +248,53 @@ val ArabicStrings = Strings(
     templateSleepEarly = "النوم مبكراً",
     habitNamePlaceholder = "مثال: الاستيقاظ مبكراً",
     habitIcon = "أيقونة العادة",
-    quickTemplates = "قوالب سريعة"
+    quickTemplates = "قوالب سريعة",
+    cloudBackupTitle = "النسخ الاحتياطي والمزامنة السحابية",
+    cloudBackupSubtitle = "سجل الدخول لحفظ عاداتك واستعادتها على جهاز آخر.",
+    loginWithGoogle = "تسجيل الدخول باستخدام جوجل",
+    logout = "تسجيل الخروج",
+    logoutDialogTitle = "تأكيد تسجيل الخروج",
+    logoutDialogMessage = "هل أنت متأكد من رغبتك في تسجيل الخروج من حساب جوجل الخاص بك؟",
+    sync = "مزامنة",
+    lastSynced = "آخر مزامنة",
+    neverSynced = "لم تتم المزامنة أبداً",
+    justNow = "الآن",
+    userDefaultName = "مستخدم جوجل",
+    mon = "الإثنين",
+    tue = "الثلاثاء",
+    wed = "الأربعاء",
+    thu = "الخميس",
+    fri = "الجمعة",
+    sat = "السبت",
+    sun = "الأحد"
 )
+
+fun Strings.getDayOfWeekName(dayOfWeek: DayOfWeek): String {
+    return when(dayOfWeek) {
+        DayOfWeek.MONDAY -> mon
+        DayOfWeek.TUESDAY -> tue
+        DayOfWeek.WEDNESDAY -> wed
+        DayOfWeek.THURSDAY -> thu
+        DayOfWeek.FRIDAY -> fri
+        DayOfWeek.SATURDAY -> sat
+        DayOfWeek.SUNDAY -> sun
+        else -> dayOfWeek.name.take(3)
+    }
+}
+
+fun Strings.formatDays(count: Int): String {
+    return when (this.days) {
+        FrenchStrings.days -> if (count <= 1) "$count Jour" else "$count Jours"
+        ArabicStrings.days -> when (count) {
+            0 -> "0 أيام"
+            1 -> "يوم واحد"
+            2 -> "يومان"
+            in 3..10 -> "$count أيام"
+            else -> "$count يوماً"
+        }
+        else -> if (count == 1) "$count Day" else "$count Days"
+    }
+}
 
 fun getStrings(languageCode: String): Strings {
     var chosenString = EnglishStrings
@@ -203,11 +304,9 @@ fun getStrings(languageCode: String): Strings {
         }
         "en" -> {
             chosenString = EnglishStrings
-
         }
         "ar" -> {
             chosenString = ArabicStrings
-
         }
     }
     return chosenString

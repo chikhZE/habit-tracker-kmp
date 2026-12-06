@@ -33,6 +33,8 @@ import androidx.compose.ui.unit.sp
 import com.zineddine.habittracker.mainStructure.data.getColorFromNum
 import com.zineddine.habittracker.mainStructure.data.habitIcons
 import com.zineddine.habittracker.mainStructure.ui.LocalAppStrings
+import com.zineddine.habittracker.mainStructure.ui.getDayOfWeekName
+import com.zineddine.habittracker.mainStructure.ui.formatDays
 import dev.seyfarth.tablericons.TablerIcons
 import dev.seyfarth.tablericons.filled.Flame
 import dev.seyfarth.tablericons.filled.Star
@@ -113,14 +115,14 @@ fun StatisticsScreen(
             ) {
                 StatCard(
                     title = strings.currentStreak,
-                    value = "${uiState.currentStreak} ${strings.days}",
+                    value = strings.formatDays(uiState.currentStreak),
                     icon = TablerIcons.Filled.Flame,
                     color = Color(0xFFFF9800),
                     modifier = Modifier.weight(1f)
                 )
                 StatCard(
                     title = strings.longestStreak,
-                    value = "${uiState.longestStreak} ${strings.days}",
+                    value = strings.formatDays(uiState.longestStreak),
                     icon = TablerIcons.Filled.Trophy,
                     color = Color(0xFFFFC107),
                     modifier = Modifier.weight(1f)
@@ -170,6 +172,7 @@ fun Last7DaysChartCard(
     points: List<SevenDayPoint>,
     modifier: Modifier = Modifier
 ) {
+    val strings = LocalAppStrings.current
     Card(
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
@@ -221,7 +224,7 @@ fun Last7DaysChartCard(
                         )
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            text = point.dayLabel,
+                            text = strings.getDayOfWeekName(point.dayOfWeek),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
