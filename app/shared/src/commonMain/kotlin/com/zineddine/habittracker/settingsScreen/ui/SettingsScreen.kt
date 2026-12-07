@@ -177,7 +177,7 @@ fun SettingsScreen(
             SettingsSectionTitle("Account")
         }
         item {
-            AccountSyncCard()
+            AccountSyncCard(viewModel = viewModel, uiState = uiState)
         }
         item {
             SettingsSectionTitle(strings.preferences)
@@ -374,7 +374,9 @@ private fun SettingsActionRow(
 
 @Composable
 fun AccountSyncCard(
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: SettingsViewModel = koinViewModel(),
+    uiState: SettingsUiState = SettingsUiState()
 ) {
     val strings = LocalAppStrings.current
     val platformContext = rememberPlatformContext()
@@ -399,7 +401,6 @@ fun AccountSyncCard(
                         signOutFirebase()
                         currentUser = null
                         errorMessage = null
-                        lastSyncedText = strings.neverSynced
                         showLogoutDialog = false
                     }
                 ) {
@@ -422,8 +423,11 @@ fun AccountSyncCard(
             confirmButton = {
                 TextButton(
                     onClick = {
-                        // TODO: Implement actual pull data from Firestore here
-                        showPullDialog = false
+                        coroutineScope.launch {
+                            viewModel.onEvent(SettingsUiEvent.PullDataClicked)
+                            lastSyncedText = strings.justNow
+                            showPullDialog = false
+                        }
                     }
                 ) {
                     Text(strings.confirmPull, color = MaterialTheme.colorScheme.primary)
@@ -592,8 +596,12 @@ fun AccountSyncCard(
                 ) {
                     Button(
                         onClick = {
-                            isSyncing = false
-                            lastSyncedText = strings.justNow
+                            isSyncing = true
+                            coroutineScope.launch {
+                                viewModel.onEvent(SettingsUiEvent.SyncDataClicked)
+                                isSyncing = false
+                                lastSyncedText = strings.justNow
+                            }
                         },
                         modifier = Modifier.weight(1f),
                         shape = MaterialTheme.shapes.small,

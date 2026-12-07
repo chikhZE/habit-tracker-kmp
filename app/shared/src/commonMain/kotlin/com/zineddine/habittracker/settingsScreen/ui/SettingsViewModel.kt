@@ -3,6 +3,12 @@ package com.zineddine.habittracker.settingsScreen.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.zineddine.habittracker.mainStructure.data.HabitRepo
+import com.zineddine.habittracker.mainStructure.data.CloudSyncClient
+import com.zineddine.habittracker.mainStructure.data.HabitSyncItem
+import com.zineddine.habittracker.mainStructure.data.CompletionSyncItem
+import com.zineddine.habittracker.mainStructure.data.getCurrentUser
+import com.zineddine.habittracker.mainStructure.data.HabitEntity
+import com.zineddine.habittracker.mainStructure.data.HabitCompletionEntity
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,6 +31,8 @@ sealed interface SettingsUiEvent {
     data class ToggleConfirmBeforeDelete(val enabled: Boolean) : SettingsUiEvent
     data class ChangeLanguage(val lang: String) : SettingsUiEvent
     data object ResetAllDataClicked : SettingsUiEvent
+    data object SyncDataClicked : SettingsUiEvent
+    data object PullDataClicked : SettingsUiEvent
 }
 
 class SettingsViewModel(
@@ -75,6 +83,79 @@ class SettingsViewModel(
             is SettingsUiEvent.ResetAllDataClicked -> {
                 viewModelScope.launch {
                     repository.clearAllData()
+                }
+            }
+
+            is SettingsUiEvent.SyncDataClicked -> {
+                viewModelScope.launch {
+                    val user = getCurrentUser()
+                    if (user != null) {
+                        try {
+                            val habits = repository.getAllHabits().map {
+                                HabitSyncItem(
+                                    id = it.id,
+                                    name = it.name,
+                                    iconKey = it.iconKey,
+                                    createdDateEpochDays = it.createdDateEpochDays
+                                )
+                            }
+                            val completions = repository.getAllCompletions().map {
+                                CompletionSyncItem(
+                                    habitId = it.habitId,
+                                    epochDay = it.completedDateEpochDays
+                                )
+                            }
+                            val client = CloudSyncClient()
+                            val result = client.uploadData(user.uid, "", habits, completions)
+                            if (result.isSuccess) {
+                                _uiState.update { it.copy(syncStatusText = "Synced to Firestore successfully") }
+                            } else {
+                                _uiState.update { it.copy(syncStatusText = "Sync failed") }
+                            }
+                        } catch (e: Exception) {
+                            _uiState.update { it.copy(syncStatusText = "Sync error: ${e.message}") }
+                        }
+                    }
+                }
+            }
+
+            is SettingsUiEvent.PullDataClicked -> {
+                viewModelScope.launch {
+                    val user = getCurrentUser()
+                    if (user != null) {
+                        try {
+                            val client = CloudSyncClient()
+                            val result = client.downloadData(user.uid, "")
+                            val bundle = result.getOrNull()
+                            if (bundle != null) {
+                                repository.clearAllData()
+                                bundle.habits.forEach { h ->
+                                    repository.insertHabitExternal(
+                                        HabitEntity(
+                                            id = h.id,
+                                            name = h.name,
+                                            iconKey = h.iconKey,
+                                            createdDateEpochDays = h.createdDateEpochDays
+                                        )
+                                    )
+                                }
+                                bundle.completions.forEach { c ->
+                                    repository.insertCompletionExternal(
+                                        HabitCompletionEntity(
+                                            id = "${c.habitId}_${c.epochDay}",
+                                            habitId = c.habitId,
+                                            completedDateEpochDays = c.epochDay
+                                        )
+                                    )
+                                }
+                                _uiState.update { it.copy(syncStatusText = "Data pulled from Firestore successfully") }
+                            } else {
+                                _uiState.update { it.copy(syncStatusText = "No cloud data found") }
+                            }
+                        } catch (e: Exception) {
+                            _uiState.update { it.copy(syncStatusText = "Pull error: ${e.message}") }
+                        }
+                    }
                 }
             }
         }

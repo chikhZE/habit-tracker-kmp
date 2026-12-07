@@ -57,6 +57,10 @@ actual suspend fun signInWithGooglePlatform(context: Any?): Result<UserAccount> 
             val user = authResult.user
                 ?: return Result.failure(IllegalStateException("Missing Firebase User"))
 
+                val syncClient = CloudSyncClient()
+                syncClient.ensureUserProfile(user.uid, user.email ?: googleIdTokenCredential.id, "")
+
+
             val photoUrl = user.photoUrl?.toString()
                 ?: googleIdTokenCredential.profilePictureUri?.toString()
 

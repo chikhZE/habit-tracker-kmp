@@ -55,7 +55,4 @@ class SettingsRepository(
             }
         }
     }
-
-
-    //val db = FirebaseFirestore.getInstance()
 }

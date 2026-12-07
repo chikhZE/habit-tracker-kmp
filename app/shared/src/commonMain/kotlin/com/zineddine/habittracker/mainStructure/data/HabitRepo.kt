@@ -19,6 +19,10 @@ interface HabitRepository {
     suspend fun toggleHabitCompletion(habitId: String, date: LocalDate)
     suspend fun deleteHabit(habitId: String)
     suspend fun clearAllData()
+    suspend fun getAllHabits(): List<HabitEntity>
+    suspend fun getAllCompletions(): List<HabitCompletionEntity>
+    suspend fun insertHabitExternal(habit: HabitEntity)
+    suspend fun insertCompletionExternal(completion: HabitCompletionEntity)
 }
 
 class HabitRepo(
@@ -91,6 +95,11 @@ class HabitRepo(
     override suspend fun clearAllData() {
         dao.clearAllData()
     }
+
+    override suspend fun getAllHabits(): List<HabitEntity> = dao.getAllHabitsList()
+    override suspend fun getAllCompletions(): List<HabitCompletionEntity> = dao.getAllCompletionsList()
+    override suspend fun insertHabitExternal(habit: HabitEntity) = dao.insertHabitEntity(habit)
+    override suspend fun insertCompletionExternal(completion: HabitCompletionEntity) = dao.insertCompletionEntity(completion)
 
     private fun currentLocalDate(): LocalDate =
         kotlin.time.Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date

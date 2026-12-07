@@ -66,8 +66,20 @@ interface HabitDao {
     @Query("SELECT * FROM habit_completions")
     fun observeAllCompletions(): Flow<List<HabitCompletionEntity>>
 
+    @Query("SELECT * FROM habits")
+    suspend fun getAllHabitsList(): List<HabitEntity>
+
+    @Query("SELECT * FROM habit_completions")
+    suspend fun getAllCompletionsList(): List<HabitCompletionEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertHabit(habit: HabitEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertHabitEntity(habit: HabitEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertCompletionEntity(completion: HabitCompletionEntity)
 
     @Query("DELETE FROM habits WHERE id = :habitId")
     suspend fun deleteHabit(habitId: String)
