@@ -20,8 +20,12 @@ actual suspend fun signInWithGooglePlatform(context: Any?): Result<UserAccount> 
     var server: HttpServer? = null
 
     try {
-        val port = 8080
-        server = HttpServer.create(InetSocketAddress("localhost", port), 0)
+        server = try {
+            HttpServer.create(InetSocketAddress("localhost", 8080), 0)
+        } catch (_: Exception) {
+            HttpServer.create(InetSocketAddress("localhost", 0), 0)
+        }
+        val port = server.address.port
 
         // Serve login HTML page
         server.createContext("/") { exchange ->

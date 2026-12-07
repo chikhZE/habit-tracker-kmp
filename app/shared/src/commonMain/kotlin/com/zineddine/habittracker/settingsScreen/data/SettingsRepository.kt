@@ -8,6 +8,7 @@ import kotlinx.coroutines.IO
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -20,6 +21,7 @@ class SettingsRepository(
 
     val isDarkMode: StateFlow<Boolean> = dao.observeSettings()
         .map { it?.isDarkMode ?: true }
+        .catch { emit(true) }
         .stateIn(
             scope = scope,
             started = SharingStarted.Eagerly,
@@ -28,6 +30,7 @@ class SettingsRepository(
 
     val language: StateFlow<String> = dao.observeSettings()
         .map { it?.language ?: "en" }
+        .catch { emit("en") }
         .stateIn(
             scope = scope,
             started = SharingStarted.Eagerly,

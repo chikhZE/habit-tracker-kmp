@@ -22,19 +22,27 @@ compose.desktop {
         mainClass = "com.zineddine.habittracker.MainKt"
 
         nativeDistributions {
-            targetFormats( TargetFormat.Msi, TargetFormat.Exe)
+            targetFormats(TargetFormat.Msi, TargetFormat.Exe)
             packageName = "HabitTracker"
-            packageVersion = "1.0.0"
+            packageVersion = "1.0.42"
             description = "Cross-platform Habit Tracker with offline Room storage"
             vendor = "HabitTracker"
             copyright = "Copyright © 2026"
+            modules(
+                "jdk.httpserver",
+                "java.desktop",
+                "java.logging",
+                "java.net.http",
+                "java.sql",
+                "java.naming",
+                "java.management",
+                "java.instrument"
+            )
             windows {
                 shortcut = true
                 menuGroup = "HabitTracker"
                 upgradeUuid = "8F4E2A10-6C3B-4D9E-9A11-5520B1C7E801"
-
             }
-
         }
     }
 }

@@ -4,31 +4,39 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.CardDefaults
-import androidx.compose.ui.text.style.TextOverflow
-import org.koin.compose.viewmodel.koinViewModel
-import com.zineddine.habittracker.mainStructure.ui.LocalAppStrings
-import com.zineddine.habittracker.mainStructure.data.UserAccount
-import com.zineddine.habittracker.mainStructure.data.signInWithGooglePlatform
-import com.zineddine.habittracker.mainStructure.data.getCurrentUser
-import com.zineddine.habittracker.mainStructure.data.signOutFirebase
-import com.zineddine.habittracker.mainStructure.data.rememberPlatformContext
-import kotlinx.coroutines.launch
 import coil3.compose.AsyncImage
-import androidx.compose.ui.layout.ContentScale
+import com.zineddine.habittracker.mainStructure.data.getCurrentUser
+import com.zineddine.habittracker.mainStructure.data.rememberPlatformContext
+import com.zineddine.habittracker.mainStructure.data.signInWithGooglePlatform
+import com.zineddine.habittracker.mainStructure.data.signOutFirebase
+import com.zineddine.habittracker.mainStructure.ui.LocalAppStrings
 import dev.seyfarth.tablericons.TablerIcons
 import dev.seyfarth.tablericons.outlined.*
+import kotlinx.coroutines.launch
+import org.koin.compose.viewmodel.koinViewModel
+
+private object DeveloperPortfolioInfo {
+    const val developerName = "Zineddine Chikh Touami"
+    const val roleAndTrack = "Cross-Platform KMP Developer (Android, iOS, Desktop, Web)"
+    const val location = ""
+    const val githubHandle = "@chikhZE"
+    const val portfolioUrl = "https://chikhze.github.io/portfolio/"
+    const val githubUrl = "https://github.com/chikhZE"
+}
 
 @Composable
 fun SettingsScreen(
@@ -37,8 +45,10 @@ fun SettingsScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val strings = LocalAppStrings.current
+    val uriHandler = LocalUriHandler.current
     var showResetDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
+    var showSupportPreviewDialog by remember { mutableStateOf(false) }
 
     if (showResetDialog) {
         AlertDialog(
@@ -62,6 +72,7 @@ fun SettingsScreen(
             }
         )
     }
+
     if (showLanguageDialog) {
         AlertDialog(
             onDismissRequest = { showLanguageDialog = false },
@@ -138,6 +149,22 @@ fun SettingsScreen(
         )
     }
 
+    // معاينة شكل الزر فقط (بدون تشغيل إعلان حقيقي)
+    if (showSupportPreviewDialog) {
+        AlertDialog(
+            onDismissRequest = { showSupportPreviewDialog = false },
+            title = { Text("Support Developer (UI Preview)") },
+            text = {
+                Text("This is a UI preview only. No real ad SDK is connected yet.")
+            },
+            confirmButton = {
+                TextButton(onClick = { showSupportPreviewDialog = false }) {
+                    Text("OK")
+                }
+            }
+        )
+    }
+
     LazyColumn(
         modifier = modifier
             .fillMaxSize()
@@ -170,7 +197,6 @@ fun SettingsScreen(
                     color = Color.White
                 )
                 Spacer(Modifier.height(6.dp))
-
             }
         }
         item {
@@ -199,7 +225,7 @@ fun SettingsScreen(
                     SettingsActionRow(
                         icon = TablerIcons.Outlined.Settings,
                         title = strings.language,
-                        subtitle =uiState.language,
+                        subtitle = uiState.language,
                         onClick = { showLanguageDialog = true }
                     )
                 }
@@ -248,6 +274,52 @@ fun SettingsScreen(
         }
 
         item {
+            SettingsSectionTitle("Developer & Portfolio")
+        }
+        item {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            ) {
+                Column {
+                    SettingsActionRow(
+                        icon = TablerIcons.Outlined.User,
+                        title = DeveloperPortfolioInfo.developerName,
+                        subtitle = if (DeveloperPortfolioInfo.location.isBlank()) {
+                            DeveloperPortfolioInfo.roleAndTrack
+                        } else {
+                            "${DeveloperPortfolioInfo.roleAndTrack} • ${DeveloperPortfolioInfo.location}"
+                        },
+                        onClick = { uriHandler.openUri(DeveloperPortfolioInfo.portfolioUrl) }
+                    )
+                    HorizontalDivider(color = Color.Gray.copy(alpha = 0.25f))
+                    SettingsActionRow(
+                        icon = TablerIcons.Outlined.World,
+                        title = "Portfolio Website",
+                        subtitle = DeveloperPortfolioInfo.portfolioUrl,
+                        trailingText = "Open",
+                        onClick = { uriHandler.openUri(DeveloperPortfolioInfo.portfolioUrl) }
+                    )
+                    HorizontalDivider(color = Color.Gray.copy(alpha = 0.25f))
+                    SettingsActionRow(
+                        icon = TablerIcons.Outlined.BrandGithub,
+                        title = "GitHub (${DeveloperPortfolioInfo.githubHandle})",
+                        subtitle = DeveloperPortfolioInfo.githubUrl,
+                        trailingText = "Open",
+                        onClick = { uriHandler.openUri(DeveloperPortfolioInfo.githubUrl) }
+                    )
+                    HorizontalDivider(color = Color.Gray.copy(alpha = 0.25f))
+
+                    // زر ادعم المطور (شكل تجريبي فقط)
+                    SupportDeveloperDummyButton(
+                        onClick = { showSupportPreviewDialog = true },
+                        modifier = Modifier.padding(16.dp)
+                    )
+                }
+            }
+        }
+
+        item {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -261,6 +333,38 @@ fun SettingsScreen(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun SupportDeveloperDummyButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Button(
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.small,
+        contentPadding = PaddingValues(vertical = 12.dp, horizontal = 16.dp),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = Color(0xFF27C93F),
+            contentColor = Color.White
+        )
+    ) {
+        Icon(
+            imageVector = TablerIcons.Outlined.Heart,
+            contentDescription = null,
+            modifier = Modifier.size(18.dp),
+            tint = Color.White
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(
+            text = "Support Developer",
+            fontSize = 14.sp,
+            fontWeight = FontWeight.SemiBold,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
     }
 }
 
@@ -369,8 +473,6 @@ private fun SettingsActionRow(
         }
     }
 }
-
-
 
 @Composable
 fun AccountSyncCard(
