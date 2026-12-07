@@ -71,7 +71,11 @@ data class Strings(
     val thu: String,
     val fri: String,
     val sat: String,
-    val sun: String
+    val sun: String,
+    val pullData: String,
+    val pullDataDialogTitle: String,
+    val pullDataDialogMessage: String,
+    val confirmPull: String
 )
 
 val EnglishStrings = Strings(
@@ -136,7 +140,11 @@ val EnglishStrings = Strings(
     thu = "Thu",
     fri = "Fri",
     sat = "Sat",
-    sun = "Sun"
+    sun = "Sun",
+    pullData = "Pull",
+    pullDataDialogTitle = "Pull Data from Cloud",
+    pullDataDialogMessage = "Are you sure you want to pull your habits and history from Firestore? This will update your local data.",
+    confirmPull = "Pull"
 )
 
 val FrenchStrings = Strings(
@@ -201,7 +209,11 @@ val FrenchStrings = Strings(
     thu = "Jeu",
     fri = "Ven",
     sat = "Sam",
-    sun = "Dim"
+    sun = "Dim",
+    pullData = "Récupérer",
+    pullDataDialogTitle = "Récupérer les données du cloud",
+    pullDataDialogMessage = "Êtes-vous sûr de vouloir récupérer vos habitudes et votre historique depuis Firestore ? Cela mettra à jour vos données locales.",
+    confirmPull = "Récupérer"
 )
 
 val ArabicStrings = Strings(
@@ -266,7 +278,11 @@ val ArabicStrings = Strings(
     thu = "الخميس",
     fri = "الجمعة",
     sat = "السبت",
-    sun = "الأحد"
+    sun = "الأحد",
+    pullData = "سحب",
+    pullDataDialogTitle = "سحب البيانات من السحابة",
+    pullDataDialogMessage = "هل أنت متأكد من رغبتك في سحب عاداتك وسجلك من Firestore؟ سيؤدي ذلك إلى تحديث بياناتك المحلية.",
+    confirmPull = "سحب"
 )
 
 fun Strings.getDayOfWeekName(dayOfWeek: DayOfWeek): String {

@@ -386,6 +386,7 @@ fun AccountSyncCard(
     var isLoading by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
     var showLogoutDialog by remember { mutableStateOf(false) }
+    var showPullDialog by remember { mutableStateOf(false) }
 
     if (showLogoutDialog) {
         AlertDialog(
@@ -407,6 +408,29 @@ fun AccountSyncCard(
             },
             dismissButton = {
                 TextButton(onClick = { showLogoutDialog = false }) {
+                    Text(strings.cancel)
+                }
+            }
+        )
+    }
+
+    if (showPullDialog) {
+        AlertDialog(
+            onDismissRequest = { showPullDialog = false },
+            title = { Text(strings.pullDataDialogTitle) },
+            text = { Text(strings.pullDataDialogMessage) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        // TODO: Implement actual pull data from Firestore here
+                        showPullDialog = false
+                    }
+                ) {
+                    Text(strings.confirmPull, color = MaterialTheme.colorScheme.primary)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showPullDialog = false }) {
                     Text(strings.cancel)
                 }
             }
@@ -564,7 +588,7 @@ fun AccountSyncCard(
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Button(
                         onClick = {
@@ -573,6 +597,7 @@ fun AccountSyncCard(
                         },
                         modifier = Modifier.weight(1f),
                         shape = MaterialTheme.shapes.small,
+                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Color(0xFF27C93F),
                             contentColor = Color.White
@@ -580,7 +605,7 @@ fun AccountSyncCard(
                     ) {
                         if (isSyncing) {
                             CircularProgressIndicator(
-                                modifier = Modifier.size(18.dp),
+                                modifier = Modifier.size(16.dp),
                                 color = Color.White,
                                 strokeWidth = 2.dp
                             )
@@ -588,12 +613,38 @@ fun AccountSyncCard(
                             Icon(
                                 imageVector = TablerIcons.Outlined.CloudUpload,
                                 contentDescription = null,
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier.size(16.dp)
                             )
                         }
-                        Spacer(Modifier.width(8.dp))
+                        Spacer(Modifier.width(4.dp))
                         Text(
                             text = strings.sync,
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
+
+                    Button(
+                        onClick = {
+                            showPullDialog = true
+                        },
+                        modifier = Modifier.weight(1f),
+                        shape = MaterialTheme.shapes.small,
+                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = Color(0xFF0288D1),
+                            contentColor = Color.White
+                        )
+                    ) {
+                        Icon(
+                            imageVector = TablerIcons.Outlined.CloudDownload,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(Modifier.width(4.dp))
+                        Text(
+                            text = strings.pullData,
+                            fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold
                         )
                     }
@@ -604,6 +655,7 @@ fun AccountSyncCard(
                         },
                         modifier = Modifier.weight(1f),
                         shape = MaterialTheme.shapes.small,
+                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Color(0xFFE53935),
                             contentColor = Color.White
@@ -612,11 +664,12 @@ fun AccountSyncCard(
                         Icon(
                             imageVector = TablerIcons.Outlined.Logout,
                             contentDescription = null,
-                            modifier = Modifier.size(18.dp)
+                            modifier = Modifier.size(16.dp)
                         )
-                        Spacer(Modifier.width(8.dp))
+                        Spacer(Modifier.width(4.dp))
                         Text(
                             text = strings.logout,
+                            fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold
                         )
                     }
