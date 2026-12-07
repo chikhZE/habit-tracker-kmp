@@ -16,8 +16,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import kotlinx.coroutines.tasks.await
 
-private const val SERVER_CLIENT_ID =
-    "148090130454-74hv7e0vuinheid3d69nevlj4cu4fg78.apps.googleusercontent.com"
+import com.zineddine.habittracker.config.AppConfig
 
 private fun Context.findActivity(): Activity? {
     var context = this
@@ -37,7 +36,7 @@ actual suspend fun signInWithGooglePlatform(context: Any?): Result<UserAccount> 
 
         val googleIdOption = GetGoogleIdOption.Builder()
             .setFilterByAuthorizedAccounts(false)
-            .setServerClientId(SERVER_CLIENT_ID)
+            .setServerClientId(AppConfig.SERVER_CLIENT_ID)
             .setAutoSelectEnabled(false)
             .build()
 
@@ -58,7 +57,7 @@ actual suspend fun signInWithGooglePlatform(context: Any?): Result<UserAccount> 
                 ?: return Result.failure(IllegalStateException("Missing Firebase User"))
 
                 val syncClient = CloudSyncClient()
-                syncClient.ensureUserProfile(user.uid, user.email ?: googleIdTokenCredential.id, "")
+                syncClient.ensureUserProfile(user.uid, user.email ?: googleIdTokenCredential.id, googleIdTokenCredential.idToken)
 
 
             val photoUrl = user.photoUrl?.toString()
@@ -68,7 +67,8 @@ actual suspend fun signInWithGooglePlatform(context: Any?): Result<UserAccount> 
                 uid = user.uid,
                 displayName = user.displayName ?: googleIdTokenCredential.displayName ?: googleIdTokenCredential.givenName,
                 email = user.email ?: googleIdTokenCredential.id,
-                photoUrl = photoUrl
+                photoUrl = photoUrl,
+                idToken = googleIdTokenCredential.idToken
             )
             Result.success(userAccount)
         } else {

@@ -106,7 +106,7 @@ class SettingsViewModel(
                                 )
                             }
                             val client = CloudSyncClient()
-                            val result = client.uploadData(user.uid, "", habits, completions)
+                            val result = client.uploadData(user.uid, user.idToken ?: "", habits, completions)
                             if (result.isSuccess) {
                                 _uiState.update { it.copy(syncStatusText = "Synced to Firestore successfully") }
                             } else {
@@ -125,7 +125,7 @@ class SettingsViewModel(
                     if (user != null) {
                         try {
                             val client = CloudSyncClient()
-                            val result = client.downloadData(user.uid, "")
+                            val result = client.downloadData(user.uid, user.idToken ?: "")
                             val bundle = result.getOrNull()
                             if (bundle != null) {
                                 repository.clearAllData()

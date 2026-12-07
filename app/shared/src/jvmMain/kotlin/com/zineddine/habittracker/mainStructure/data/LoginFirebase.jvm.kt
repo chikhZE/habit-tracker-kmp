@@ -1,5 +1,6 @@
 package com.zineddine.habittracker.mainStructure.data
 
+import com.zineddine.habittracker.config.AppConfig
 import androidx.compose.runtime.Composable
 import com.sun.net.httpserver.HttpServer
 import com.sun.net.httpserver.HttpHandler
@@ -116,12 +117,14 @@ private fun parseUserJson(json: String): UserAccount {
     val displayName = extract("displayName")
     val email = extract("email")
     val photoUrl = extract("photoUrl")
+    val idToken = extract("idToken")
 
     return UserAccount(
         uid = uid,
         displayName = displayName,
         email = email,
-        photoUrl = photoUrl
+        photoUrl = photoUrl,
+        idToken = idToken
     )
 }
 
@@ -147,13 +150,13 @@ private fun getLoginHtmlPage(port: Int): String {
             import { getAuth, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
 
             const firebaseConfig = {
-              apiKey: "AIzaSyAdt_KgqRXD3J6HjRCG6fTJYMdNK-9fii8",
-              authDomain: "habit-tracker-f9116.firebaseapp.com",
-              projectId: "habit-tracker-f9116",
-              storageBucket: "habit-tracker-f9116.firebasestorage.app",
-              messagingSenderId: "148090130454",
-              appId: "1:148090130454:web:81871c29bdb0349abf6537",
-              measurementId: "G-9QS7RLYX6S"
+              apiKey: "${AppConfig.FIREBASE_API_KEY}",
+              authDomain: "${AppConfig.FIREBASE_AUTH_DOMAIN}",
+              projectId: "${AppConfig.PROJECT_ID}",
+              storageBucket: "${AppConfig.FIREBASE_STORAGE_BUCKET}",
+              messagingSenderId: "${AppConfig.FIREBASE_MESSAGING_SENDER_ID}",
+              appId: "${AppConfig.FIREBASE_APP_ID}",
+              measurementId: "${AppConfig.FIREBASE_MEASUREMENT_ID}"
             };
 
             const app = initializeApp(firebaseConfig);
@@ -173,6 +176,7 @@ private fun getLoginHtmlPage(port: Int): String {
               try {
                 const result = await signInWithPopup(auth, provider);
                 const user = result.user;
+                const idToken = await user.getIdToken();
 
                 await fetch('http://localhost:$port/callback', {
                   method: 'POST',
@@ -181,7 +185,8 @@ private fun getLoginHtmlPage(port: Int): String {
                     uid: user.uid,
                     displayName: user.displayName,
                     email: user.email,
-                    photoUrl: user.photoURL
+                    photoUrl: user.photoURL,
+                    idToken: idToken
                   })
                 });
 

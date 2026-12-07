@@ -6,7 +6,8 @@ data class UserAccount(
     val uid: String,
     val displayName: String?,
     val email: String?,
-    val photoUrl: String?
+    val photoUrl: String?,
+    val idToken: String? = null
 )
 
 expect suspend fun signInWithGooglePlatform(context: Any? = null): Result<UserAccount>

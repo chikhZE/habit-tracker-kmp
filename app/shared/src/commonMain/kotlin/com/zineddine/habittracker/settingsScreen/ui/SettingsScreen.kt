@@ -579,12 +579,6 @@ fun AccountSyncCard(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
-                        Spacer(Modifier.height(4.dp))
-                        Text(
-                            text = "${strings.lastSynced}: $lastSyncedText",
-                            fontSize = 12.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f)
-                        )
                     }
                 }
 

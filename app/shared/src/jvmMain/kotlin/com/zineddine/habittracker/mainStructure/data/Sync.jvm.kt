@@ -1,5 +1,6 @@
 package com.zineddine.habittracker.mainStructure.data
 
+import com.zineddine.habittracker.config.AppConfig
 import io.ktor.client.*
 import io.ktor.client.engine.cio.*
 import io.ktor.client.request.*
@@ -9,8 +10,14 @@ import kotlinx.serialization.json.*
 import kotlin.time.Clock
 
 actual class CloudSyncClient actual constructor() {
-    private val projectId = "habit-tracker-f9116"
+    private val projectId = AppConfig.PROJECT_ID
     private val client = HttpClient(CIO)
+
+    private fun HttpRequestBuilder.attachAuthHeader(authToken: String) {
+        if (authToken.isNotBlank()) {
+            bearerAuth(authToken)
+        }
+    }
 
     actual suspend fun ensureUserProfile(
         userId: String,
@@ -30,6 +37,7 @@ actual class CloudSyncClient actual constructor() {
         val bodyObj = buildJsonObject { put("fields", fields) }
 
         val response = client.patch(url) {
+            attachAuthHeader(authToken)
             parameter("updateMask.fieldPaths", "userId")
             parameter("updateMask.fieldPaths", "lastLoginMillis")
             if (!email.isNullOrBlank()) {
@@ -58,6 +66,7 @@ actual class CloudSyncClient actual constructor() {
             })
         }
         client.patch(baseUri) {
+            attachAuthHeader(authToken)
             parameter("updateMask.fieldPaths", "lastSyncedAtMillis")
             contentType(ContentType.Application.Json)
             setBody(userBody.toString())
@@ -72,6 +81,7 @@ actual class CloudSyncClient actual constructor() {
                 put("createdDateEpochDays", buildJsonObject { put("integerValue", habit.createdDateEpochDays.toString()) })
             }
             client.patch(habitUrl) {
+                attachAuthHeader(authToken)
                 contentType(ContentType.Application.Json)
                 setBody(buildJsonObject { put("fields", habitFields) }.toString())
             }
@@ -85,6 +95,7 @@ actual class CloudSyncClient actual constructor() {
                 put("epochDay", buildJsonObject { put("integerValue", comp.epochDay.toString()) })
             }
             client.patch(compUrl) {
+                attachAuthHeader(authToken)
                 contentType(ContentType.Application.Json)
                 setBody(buildJsonObject { put("fields", compFields) }.toString())
             }
@@ -98,7 +109,9 @@ actual class CloudSyncClient actual constructor() {
         authToken: String
     ): Result<CloudSyncBundle?> = runCatching {
         val userUrl = "https://firestore.googleapis.com/v1/projects/$projectId/databases/(default)/documents/users/$userId"
-        val userResp = client.get(userUrl)
+        val userResp = client.get(userUrl) {
+            attachAuthHeader(authToken)
+        }
         if (userResp.status == HttpStatusCode.NotFound) return@runCatching null
         if (!userResp.status.isSuccess()) {
             throw Exception("Failed to get user doc: ${userResp.bodyAsText()}")
@@ -109,7 +122,9 @@ actual class CloudSyncClient actual constructor() {
         val lastSynced = fields?.get("lastSyncedAtMillis")?.jsonObject?.get("integerValue")?.toString()?.replace("\"", "")?.toLongOrNull() ?: 0L
 
         val habitsUrl = "https://firestore.googleapis.com/v1/projects/$projectId/databases/(default)/documents/users/$userId/habits"
-        val habitsResp = client.get(habitsUrl)
+        val habitsResp = client.get(habitsUrl) {
+            attachAuthHeader(authToken)
+        }
         val habits = mutableListOf<HabitSyncItem>()
         if (habitsResp.status.isSuccess()) {
             val habitListJson = Json.parseToJsonElement(habitsResp.bodyAsText()).jsonObject
@@ -126,7 +141,9 @@ actual class CloudSyncClient actual constructor() {
         }
 
         val compsUrl = "https://firestore.googleapis.com/v1/projects/$projectId/databases/(default)/documents/users/$userId/completions"
-        val compsResp = client.get(compsUrl)
+        val compsResp = client.get(compsUrl) {
+            attachAuthHeader(authToken)
+        }
         val completions = mutableListOf<CompletionSyncItem>()
         if (compsResp.status.isSuccess()) {
             val compListJson = Json.parseToJsonElement(compsResp.bodyAsText()).jsonObject
