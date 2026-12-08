@@ -24,6 +24,7 @@ import com.zineddine.habittracker.mainStructure.data.rememberPlatformContext
 import com.zineddine.habittracker.mainStructure.data.signInWithGooglePlatform
 import com.zineddine.habittracker.mainStructure.data.signOutFirebase
 import com.zineddine.habittracker.mainStructure.ui.LocalAppStrings
+import com.zineddine.habittracker.isMobilePlatform
 import dev.seyfarth.tablericons.TablerIcons
 import dev.seyfarth.tablericons.outlined.*
 import kotlinx.coroutines.launch
@@ -292,7 +293,6 @@ fun SettingsScreen(
                         },
                         onClick = { uriHandler.openUri(DeveloperPortfolioInfo.portfolioUrl) }
                     )
-                    HorizontalDivider(color = Color.Gray.copy(alpha = 0.25f))
                     SettingsActionRow(
                         icon = TablerIcons.Outlined.World,
                         title = strings.portfolioWebsite,
@@ -300,21 +300,22 @@ fun SettingsScreen(
                         trailingText = strings.open,
                         onClick = { uriHandler.openUri(DeveloperPortfolioInfo.portfolioUrl) }
                     )
-                    HorizontalDivider(color = Color.Gray.copy(alpha = 0.25f))
-                    SettingsActionRow(
-                        icon = TablerIcons.Outlined.Heart,
-                        title = strings.peopleSupportedMe,
-                        iconTint = Color(0xFFE91E63),
-                        onClick = {}
-                    )
-                    HorizontalDivider(color = Color.Gray.copy(alpha = 0.25f))
 
-                    // زر ادعم المطور (شكل تجريبي فقط)
-                    SupportDeveloperDummyButton(
-                        text = strings.supportDeveloperByAd,
-                        onClick = { showSupportPreviewDialog = true },
-                        modifier = Modifier.padding(16.dp)
-                    )
+                    if (isMobilePlatform) {
+                        HorizontalDivider(color = Color.Gray.copy(alpha = 0.25f))
+                        SettingsActionRow(
+                            icon = TablerIcons.Outlined.Heart,
+                            title = strings.peopleSupportedMe,
+                            iconTint = Color(0xFFE91E63),
+                            onClick = {}
+                        )
+
+                        SupportDeveloperDummyButton(
+                            text = strings.supportDeveloperByAd,
+                            onClick = { showSupportPreviewDialog = true },
+                            modifier = Modifier.padding(16.dp)
+                        )
+                    }
                 }
             }
         }

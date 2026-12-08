@@ -21,7 +21,7 @@ data class SettingsUiState(
     val reminderTimeText: String = "08:00 PM",
     val confirmBeforeDelete: Boolean = true,
     val syncStatusText: String = "Offline Mode (Local SQLite)",
-    val appVersion: String = "v1.0.2",
+    val appVersion: String = "v1.0.9",
     val language: String = "en"
 )
 
