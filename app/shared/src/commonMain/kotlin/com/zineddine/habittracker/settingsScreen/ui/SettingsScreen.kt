@@ -153,13 +153,13 @@ fun SettingsScreen(
     if (showSupportPreviewDialog) {
         AlertDialog(
             onDismissRequest = { showSupportPreviewDialog = false },
-            title = { Text("Support Developer (UI Preview)") },
+            title = { Text(strings.supportDeveloperDialogTitle) },
             text = {
-                Text("This is a UI preview only. No real ad SDK is connected yet.")
+                Text(strings.supportDeveloperDialogMessage)
             },
             confirmButton = {
                 TextButton(onClick = { showSupportPreviewDialog = false }) {
-                    Text("OK")
+                    Text(strings.cancel)
                 }
             }
         )
@@ -274,7 +274,7 @@ fun SettingsScreen(
         }
 
         item {
-            SettingsSectionTitle("Developer & Portfolio")
+            SettingsSectionTitle(strings.developerAndPortfolio)
         }
         item {
             Card(
@@ -295,23 +295,23 @@ fun SettingsScreen(
                     HorizontalDivider(color = Color.Gray.copy(alpha = 0.25f))
                     SettingsActionRow(
                         icon = TablerIcons.Outlined.World,
-                        title = "Portfolio Website",
+                        title = strings.portfolioWebsite,
                         subtitle = DeveloperPortfolioInfo.portfolioUrl,
-                        trailingText = "Open",
+                        trailingText = strings.open,
                         onClick = { uriHandler.openUri(DeveloperPortfolioInfo.portfolioUrl) }
                     )
                     HorizontalDivider(color = Color.Gray.copy(alpha = 0.25f))
                     SettingsActionRow(
-                        icon = TablerIcons.Outlined.BrandGithub,
-                        title = "GitHub (${DeveloperPortfolioInfo.githubHandle})",
-                        subtitle = DeveloperPortfolioInfo.githubUrl,
-                        trailingText = "Open",
-                        onClick = { uriHandler.openUri(DeveloperPortfolioInfo.githubUrl) }
+                        icon = TablerIcons.Outlined.Heart,
+                        title = strings.peopleSupportedMe,
+                        iconTint = Color(0xFFE91E63),
+                        onClick = {}
                     )
                     HorizontalDivider(color = Color.Gray.copy(alpha = 0.25f))
 
                     // زر ادعم المطور (شكل تجريبي فقط)
                     SupportDeveloperDummyButton(
+                        text = strings.supportDeveloperByAd,
                         onClick = { showSupportPreviewDialog = true },
                         modifier = Modifier.padding(16.dp)
                     )
@@ -338,6 +338,7 @@ fun SettingsScreen(
 
 @Composable
 private fun SupportDeveloperDummyButton(
+    text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -359,7 +360,7 @@ private fun SupportDeveloperDummyButton(
         )
         Spacer(Modifier.width(8.dp))
         Text(
-            text = "Support Developer",
+            text = text,
             fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
             maxLines = 1,

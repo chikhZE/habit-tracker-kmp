@@ -75,7 +75,14 @@ data class Strings(
     val pullData: String,
     val pullDataDialogTitle: String,
     val pullDataDialogMessage: String,
-    val confirmPull: String
+    val confirmPull: String,
+    val developerAndPortfolio: String,
+    val portfolioWebsite: String,
+    val open: String,
+    val peopleSupportedMe: String,
+    val supportDeveloperByAd: String,
+    val supportDeveloperDialogTitle: String,
+    val supportDeveloperDialogMessage: String
 )
 
 val EnglishStrings = Strings(
@@ -144,7 +151,14 @@ val EnglishStrings = Strings(
     pullData = "Pull",
     pullDataDialogTitle = "Pull Data from Cloud",
     pullDataDialogMessage = "Are you sure you want to pull your habits and history from Firestore? This will update your local data.",
-    confirmPull = "Pull"
+    confirmPull = "Pull",
+    developerAndPortfolio = "Developer & Portfolio",
+    portfolioWebsite = "Portfolio Website",
+    open = "Open",
+    peopleSupportedMe = "0 people supported me",
+    supportDeveloperByAd = "Support Developer By Watching An AD",
+    supportDeveloperDialogTitle = "Support Developer (UI Preview)",
+    supportDeveloperDialogMessage = "This is a UI preview only. No real ad SDK is connected yet."
 )
 
 val FrenchStrings = Strings(
@@ -213,7 +227,14 @@ val FrenchStrings = Strings(
     pullData = "Récupérer",
     pullDataDialogTitle = "Récupérer les données du cloud",
     pullDataDialogMessage = "Êtes-vous sûr de vouloir récupérer vos habitudes et votre historique depuis Firestore ? Cela mettra à jour vos données locales.",
-    confirmPull = "Récupérer"
+    confirmPull = "Récupérer",
+    developerAndPortfolio = "Développeur & Portfolio",
+    portfolioWebsite = "Site web du portfolio",
+    open = "Ouvrir",
+    peopleSupportedMe = "0 personne m'a soutenu",
+    supportDeveloperByAd = "Soutenir le développeur en regardant une pub",
+    supportDeveloperDialogTitle = "Soutenir le développeur (Aperçu)",
+    supportDeveloperDialogMessage = "Ceci est un aperçu de l'interface. Aucun SDK d'annonce n'est connecté."
 )
 
 val ArabicStrings = Strings(
@@ -282,7 +303,14 @@ val ArabicStrings = Strings(
     pullData = "سحب",
     pullDataDialogTitle = "سحب البيانات من السحابة",
     pullDataDialogMessage = "هل أنت متأكد من رغبتك في سحب عاداتك وسجلك من Firestore؟ سيؤدي ذلك إلى تحديث بياناتك المحلية.",
-    confirmPull = "سحب"
+    confirmPull = "سحب",
+    developerAndPortfolio = "المطور والمعرض",
+    portfolioWebsite = "موقع معرض الأعمال",
+    open = "فتح",
+    peopleSupportedMe = "0 شخصاً قاموا بدعمي",
+    supportDeveloperByAd = "دعم المطور من خلال مشاهدة إعلان",
+    supportDeveloperDialogTitle = "دعم المطور (معاينة الواجهة)",
+    supportDeveloperDialogMessage = "هذه معاينة للواجهة فقط. لم يتم ربط أي حزمة إعلانات بعد."
 )
 
 fun Strings.getDayOfWeekName(dayOfWeek: DayOfWeek): String {
