@@ -225,46 +225,7 @@ fun MobileApp() {
 
             }
         }
-        AnimatedVisibility(
-            visible = true,
-            enter = expandVertically(),
-            exit = shrinkVertically()
-        )
-        {
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable {/*
-                        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                            data = Uri.fromParts("package", context.packageName, null)
-                        }
-                        context.startActivity(intent)*/
-                    },
-                color = Color(0xFFE65100)
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 8.dp, horizontal = 16.dp),
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(
-                        imageVector = TablerIcons.Outlined.NotificationOff,
-                        contentDescription = "No Notifications",
-                        tint = Color.White,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text(
-                        text = "Notifications disabled. Tap to enable in Settings.",
-                        color = Color.White,
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Bold,
-                        textDecoration = TextDecoration.Underline
-                    )
-                }
-            }
-        }
+
+
     }
 }

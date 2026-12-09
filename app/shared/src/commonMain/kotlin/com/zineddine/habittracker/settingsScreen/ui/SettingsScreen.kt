@@ -35,9 +35,8 @@ private object DeveloperPortfolioInfo {
     const val developerName = "Zineddine Chikh Touami"
     const val roleAndTrack = "Cross-Platform KMP Developer (Android, iOS, Desktop, Web)"
     const val location = ""
-    const val githubHandle = "@chikhZE"
+
     const val portfolioUrl = "https://chikhze.github.io/portfolio/"
-    const val githubUrl = "https://github.com/chikhZE"
 }
 
 @Composable
@@ -170,7 +169,6 @@ fun SettingsScreen(
         )
     }
 
-    // معاينة شكل الزر فقط (بدون تشغيل إعلان حقيقي)
     if (showSupportPreviewDialog) {
         AlertDialog(
             onDismissRequest = { showSupportPreviewDialog = false },
@@ -221,7 +219,7 @@ fun SettingsScreen(
             }
         }
         item {
-            SettingsSectionTitle("Account")
+            SettingsSectionTitle(strings.account)
         }
         item {
             AccountSyncCard(viewModel = viewModel, uiState = uiState)
@@ -252,7 +250,7 @@ fun SettingsScreen(
                 }
             }
         }
-
+/*
         item {
             SettingsSectionTitle(strings.notifications)
         }
@@ -272,27 +270,8 @@ fun SettingsScreen(
                 }
             }
         }
+*/
 
-        item {
-            SettingsSectionTitle(strings.dataAndStorage)
-        }
-        item {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
-            ) {
-                Column {
-                    SettingsActionRow(
-                        icon = TablerIcons.Outlined.Trash,
-                        title = strings.resetAllData,
-                        subtitle = strings.resetAllDataSubtitle,
-                        titleColor = Color.Red,
-                        iconTint = Color.Red,
-                        onClick = { showResetDialog = true }
-                    )
-                }
-            }
-        }
 
         item {
             SettingsSectionTitle(strings.developerAndPortfolio)
@@ -344,6 +323,26 @@ fun SettingsScreen(
                             modifier = Modifier.padding(16.dp)
                         )
                     }
+                }
+            }
+        }
+        item {
+            SettingsSectionTitle(strings.dataAndStorage)
+        }
+        item {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            ) {
+                Column {
+                    SettingsActionRow(
+                        icon = TablerIcons.Outlined.Trash,
+                        title = strings.resetAllData,
+                        subtitle = strings.resetAllDataSubtitle,
+                        titleColor = Color.Red,
+                        iconTint = Color.Red,
+                        onClick = { showResetDialog = true }
+                    )
                 }
             }
         }

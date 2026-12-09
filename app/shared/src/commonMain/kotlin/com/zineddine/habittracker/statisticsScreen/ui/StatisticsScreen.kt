@@ -93,7 +93,7 @@ fun StatisticsScreen(
 
         item {
             Last7DaysChartCard(
-                title = "${strings.last7Days} Trend",
+                title = "${strings.last7Days}",
                 points = chartPoints
             )
         }
