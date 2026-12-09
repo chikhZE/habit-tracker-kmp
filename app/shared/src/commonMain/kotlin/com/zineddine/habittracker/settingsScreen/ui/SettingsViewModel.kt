@@ -22,7 +22,9 @@ data class SettingsUiState(
     val confirmBeforeDelete: Boolean = true,
     val syncStatusText: String = "Offline Mode (Local SQLite)",
     val appVersion: String = "v1.0.9",
-    val language: String = "en"
+    val language: String = "en",
+    val supporters: Int = 0,
+    val showThanksDialog: Boolean = false,
 )
 
 sealed interface SettingsUiEvent {
@@ -33,6 +35,8 @@ sealed interface SettingsUiEvent {
     data object ResetAllDataClicked : SettingsUiEvent
     data object SyncDataClicked : SettingsUiEvent
     data object PullDataClicked : SettingsUiEvent
+    data object AdWatched : SettingsUiEvent
+    data object DismissThanksDialog : SettingsUiEvent
 }
 
 class SettingsViewModel(
@@ -57,6 +61,11 @@ class SettingsViewModel(
             settingsRepository.language.collect { lang ->
                 _uiState.update { it.copy(language = lang) }
             }
+        }
+        viewModelScope.launch {
+            val client = CloudSyncClient()
+            val supporters = client.getSupporters()
+            _uiState.update { it.copy(supporters = supporters) }
         }
     }
 
@@ -157,6 +166,19 @@ class SettingsViewModel(
                         }
                     }
                 }
+            }
+
+            is SettingsUiEvent.AdWatched -> {
+                viewModelScope.launch {
+                    val client = CloudSyncClient()
+                    client.incrementSupporters()
+                    val updatedSupporters = client.getSupporters()
+                    _uiState.update { it.copy(supporters = updatedSupporters, showThanksDialog = true) }
+                }
+            }
+
+            is SettingsUiEvent.DismissThanksDialog -> {
+                _uiState.update { it.copy(showThanksDialog = false) }
             }
         }
     }

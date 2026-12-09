@@ -82,7 +82,9 @@ data class Strings(
     val peopleSupportedMe: String,
     val supportDeveloperByAd: String,
     val supportDeveloperDialogTitle: String,
-    val supportDeveloperDialogMessage: String
+    val supportDeveloperDialogMessage: String,
+    val thanksForSupport: String,
+    val thanksDialogTitle: String
 )
 
 val EnglishStrings = Strings(
@@ -155,10 +157,12 @@ val EnglishStrings = Strings(
     developerAndPortfolio = "Developer & Portfolio",
     portfolioWebsite = "Portfolio Website",
     open = "Open",
-    peopleSupportedMe = "0 people supported me",
+    peopleSupportedMe = "people supported me",
     supportDeveloperByAd = "Support Developer By Watching An AD",
     supportDeveloperDialogTitle = "Support Developer (UI Preview)",
-    supportDeveloperDialogMessage = "This is a UI preview only. No real ad SDK is connected yet."
+    supportDeveloperDialogMessage = "This is a UI preview only. No real ad SDK is connected yet.",
+    thanksForSupport = "Thank you so much for supporting with heart! ❤️",
+    thanksDialogTitle = "Thank You!"
 )
 
 val FrenchStrings = Strings(
@@ -231,10 +235,12 @@ val FrenchStrings = Strings(
     developerAndPortfolio = "Développeur & Portfolio",
     portfolioWebsite = "Site web du portfolio",
     open = "Ouvrir",
-    peopleSupportedMe = "0 personne m'a soutenu",
+    peopleSupportedMe = "personnes m'ont soutenu",
     supportDeveloperByAd = "Soutenir le développeur en regardant une pub",
     supportDeveloperDialogTitle = "Soutenir le développeur (Aperçu)",
-    supportDeveloperDialogMessage = "Ceci est un aperçu de l'interface. Aucun SDK d'annonce n'est connecté."
+    supportDeveloperDialogMessage = "Ceci est un aperçu de l'interface. Aucun SDK d'annonce n'est connecté.",
+    thanksForSupport = "Merci beaucoup pour votre soutien avec le cœur ! ❤️",
+    thanksDialogTitle = "Merci !"
 )
 
 val ArabicStrings = Strings(
@@ -307,10 +313,12 @@ val ArabicStrings = Strings(
     developerAndPortfolio = "المطور والمعرض",
     portfolioWebsite = "موقع معرض الأعمال",
     open = "فتح",
-    peopleSupportedMe = "0 شخصاً قاموا بدعمي",
+    peopleSupportedMe = "شخصاً قاموا بدعمي",
     supportDeveloperByAd = "دعم المطور من خلال مشاهدة إعلان",
     supportDeveloperDialogTitle = "دعم المطور (معاينة الواجهة)",
-    supportDeveloperDialogMessage = "هذه معاينة للواجهة فقط. لم يتم ربط أي حزمة إعلانات بعد."
+    supportDeveloperDialogMessage = "هذه معاينة للواجهة فقط. لم يتم ربط أي حزمة إعلانات بعد.",
+    thanksForSupport = "شكراً جزيلاً لدعمك من القلب! ❤️",
+    thanksDialogTitle = "شكراً لك!"
 )
 
 fun Strings.getDayOfWeekName(dayOfWeek: DayOfWeek): String {

@@ -87,4 +87,27 @@ actual class CloudSyncClient actual constructor() {
             .set(profileData, SetOptions.merge())
             .await()
     }
+
+    actual suspend fun getSupporters(): Int {
+        return try {
+            val doc = db.collection("settings").document("general").get().await()
+            val supporters = doc.getLong("ads_watched")?.toInt()
+                ?: doc.getDouble("ads_watched")?.toInt()
+                ?: 0
+            supporters
+        } catch (_: Exception) {
+            0
+        }
+    }
+
+    actual suspend fun incrementSupporters() {
+        try {
+            val docRef = db.collection("settings").document("general")
+            db.runTransaction { transaction ->
+                val snapshot = transaction.get(docRef)
+                val currentCount = snapshot.getLong("ads_watched") ?: 0L
+                transaction.update(docRef, "ads_watched", currentCount + 1)
+            }.await()
+        } catch (_: Exception) {}
+    }
 }

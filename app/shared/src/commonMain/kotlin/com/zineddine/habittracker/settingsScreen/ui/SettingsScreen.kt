@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.zineddine.habittracker.mainStructure.data.getCurrentUser
 import com.zineddine.habittracker.mainStructure.data.rememberPlatformContext
+import com.zineddine.habittracker.mainStructure.data.RewardedAdController
 import com.zineddine.habittracker.mainStructure.data.signInWithGooglePlatform
 import com.zineddine.habittracker.mainStructure.data.signOutFirebase
 import com.zineddine.habittracker.mainStructure.ui.LocalAppStrings
@@ -47,9 +48,28 @@ fun SettingsScreen(
     val uiState by viewModel.uiState.collectAsState()
     val strings = LocalAppStrings.current
     val uriHandler = LocalUriHandler.current
+    val platformContext = rememberPlatformContext()
+    val adController = remember { RewardedAdController() }
     var showResetDialog by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
     var showSupportPreviewDialog by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        adController.preload(platformContext)
+    }
+
+    if (uiState.showThanksDialog) {
+        AlertDialog(
+            onDismissRequest = { viewModel.onEvent(SettingsUiEvent.DismissThanksDialog) },
+            title = { Text(strings.thanksDialogTitle) },
+            text = { Text(strings.thanksForSupport) },
+            confirmButton = {
+                TextButton(onClick = { viewModel.onEvent(SettingsUiEvent.DismissThanksDialog) }) {
+                    Text("OK")
+                }
+            }
+        )
+    }
 
     if (showResetDialog) {
         AlertDialog(
@@ -305,14 +325,22 @@ fun SettingsScreen(
                         HorizontalDivider(color = Color.Gray.copy(alpha = 0.25f))
                         SettingsActionRow(
                             icon = TablerIcons.Outlined.Heart,
-                            title = strings.peopleSupportedMe,
+                            title = "${uiState.supporters} ${strings.peopleSupportedMe}",
                             iconTint = Color(0xFFE91E63),
                             onClick = {}
                         )
 
                         SupportDeveloperDummyButton(
                             text = strings.supportDeveloperByAd,
-                            onClick = { showSupportPreviewDialog = true },
+                            onClick = {
+                                adController.showAd(
+                                    activity = platformContext,
+                                    onRewardEarned = { _, _ ->
+                                        viewModel.onEvent(SettingsUiEvent.AdWatched)
+                                    },
+                                    onClosedOrFailed = {}
+                                )
+                            },
                             modifier = Modifier.padding(16.dp)
                         )
                     }

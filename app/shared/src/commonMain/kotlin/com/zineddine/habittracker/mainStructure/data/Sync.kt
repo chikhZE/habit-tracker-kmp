@@ -40,4 +40,8 @@ expect class CloudSyncClient() {
         userId: String,
         authToken: String
     ): Result<CloudSyncBundle?>
+
+    suspend fun getSupporters() : Int
+
+    suspend fun incrementSupporters()
 }

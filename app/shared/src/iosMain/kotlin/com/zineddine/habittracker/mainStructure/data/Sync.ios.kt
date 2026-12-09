@@ -18,4 +18,8 @@ actual class CloudSyncClient actual constructor() {
         userId: String,
         authToken: String
     ): Result<CloudSyncBundle?> = Result.success(null)
+
+    actual suspend fun getSupporters(): Int = 0
+
+    actual suspend fun incrementSupporters() {}
 }

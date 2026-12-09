@@ -56,6 +56,7 @@ kotlin {
             implementation(libs.kotlinx.coroutines.playServices)
             implementation(libs.koin.android)
             implementation(libs.coil.okhttp)
+            implementation("com.google.android.gms:play-services-ads:23.6.0")
         }
         commonMain.dependencies {
             api(project(":core"))

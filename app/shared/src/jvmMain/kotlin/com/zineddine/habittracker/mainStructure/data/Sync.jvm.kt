@@ -163,4 +163,44 @@ actual class CloudSyncClient actual constructor() {
             syncedAtMillis = lastSynced
         )
     }
+
+    actual suspend fun getSupporters(): Int = runCatching {
+        val url = "https://firestore.googleapis.com/v1/projects/$projectId/databases/(default)/documents/settings/general"
+        val response = client.get(url)
+        if (!response.status.isSuccess()) return@runCatching 0
+        val json = Json.parseToJsonElement(response.bodyAsText()).jsonObject
+        val fields = json["fields"]?.jsonObject
+        val adsWatched = fields?.get("ads_watched")?.jsonObject
+        adsWatched?.get("integerValue")?.jsonPrimitive?.content?.toIntOrNull()
+            ?: adsWatched?.get("doubleValue")?.jsonPrimitive?.content?.toIntOrNull()
+            ?: 0
+    }.getOrDefault(0)
+
+    actual suspend fun incrementSupporters() {
+        runCatching {
+            val url = "https://firestore.googleapis.com/v1/projects/$projectId/databases/(default)/documents/settings/general"
+            val response = client.get(url)
+            val current = if (response.status.isSuccess()) {
+                val json = Json.parseToJsonElement(response.bodyAsText()).jsonObject
+                val fields = json["fields"]?.jsonObject
+                val adsWatched = fields?.get("ads_watched")?.jsonObject
+                adsWatched?.get("integerValue")?.jsonPrimitive?.content?.toLongOrNull()
+                    ?: adsWatched?.get("doubleValue")?.jsonPrimitive?.content?.toLongOrNull()
+                    ?: 0L
+            } else {
+                0L
+            }
+            val newCount = current + 1
+            val body = buildJsonObject {
+                put("fields", buildJsonObject {
+                    put("ads_watched", buildJsonObject { put("integerValue", newCount.toString()) })
+                })
+            }
+            client.patch(url) {
+                parameter("updateMask.fieldPaths", "ads_watched")
+                contentType(ContentType.Application.Json)
+                setBody(body.toString())
+            }
+        }
+    }
 }
