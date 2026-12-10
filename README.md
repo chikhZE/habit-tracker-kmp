@@ -1,43 +1,31 @@
-This is a Kotlin Multiplatform project targeting Android, iOS, Desktop (JVM), Server.
+# Habit Tracker KMP
 
-* [/app/iosApp](./app/iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+A cross-platform daily habit tracking and streak-building application built with **Kotlin Multiplatform (KMP)** and **Compose Multiplatform**, sharing core business logic and UI across mobile and desktop platforms.
 
-* [/app/shared](./app/shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./app/shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./app/shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./app/shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+## Screenshots
 
-* [/core](./core/src) is for the code that will be shared between all targets in the project.
-  The most important subfolder is [commonMain](./core/src/commonMain/kotlin). If preferred, you
-  can add code to the platform-specific folders here too.
+| | | |
+|:---:|:---:|:---:|
+| ![Habit Tracker Screen 1](https://raw.githubusercontent.com/chikhZE/portfolio/main/assets/imgs/habit-app-1.png) | ![Habit Tracker Screen 2](https://raw.githubusercontent.com/chikhZE/portfolio/main/assets/imgs/habit-app-2.png) | ![Habit Tracker Screen 3](https://raw.githubusercontent.com/chikhZE/portfolio/main/assets/imgs/habit-app-3.png) |
+| ![Habit Tracker Screen 4](https://raw.githubusercontent.com/chikhZE/portfolio/main/assets/imgs/habit-app-4.png) | ![Habit Tracker Screen 5](https://raw.githubusercontent.com/chikhZE/portfolio/main/assets/imgs/habit-app-5.png) | ![Habit Tracker Screen 6](https://raw.githubusercontent.com/chikhZE/portfolio/main/assets/imgs/habit-app-6.png) |
+| ![Habit Tracker Screen 7](https://raw.githubusercontent.com/chikhZE/portfolio/main/assets/imgs/habit-app-7.png) | | |
 
-* [/server](./server/src/main/kotlin) is for the Ktor server application.
+## Supported Platforms
+- **Android** (`.apk` release & Google Play Store)
+- **Desktop** (Windows `.exe` installer & Linux packages)
+- **iOS** (Shared Kotlin Multiplatform codebase)
 
-### Running the apps
+## Key Features
+- **Daily Habit Tracking & Streaks:** Create, manage, and check off daily habits while tracking `Current Streak` and `Longest Streak` metrics.
+- **Performance Statistics:** Visual overview featuring `Overall Adherence %`, `Total Completions`, streak summaries, and top-performing habits.
+- **Multi-Language & Theme Support:** Built-in localization (English, Arabic, and French), dark theme support, and custom vector icons (`Tabler Icons`).
+- **Daily Reminders:** Configurable local notifications to help users stay consistent with their routines.
+- **Authentication & Cloud Sync:** Google Sign-In integration with per-user data isolation via Firebase.
+- **AdMob Integration:** Rewarded ads support on mobile to keep the app free.
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
-
-- Android app: `./gradlew :app:androidApp:assembleDebug`
-- Desktop app:
-  - Hot reload: `./gradlew :app:desktopApp:hotRun --auto`
-  - Standard run: `./gradlew :app:desktopApp:run`
-- Server: `./gradlew :server:run`
-- iOS app: open the [/app/iosApp](./app/iosApp) directory in Xcode and run it from there.
-
-### Running tests
-
-Use the run button in your IDE's editor gutter, or run tests using Gradle tasks:
-
-- Android tests: `./gradlew :app:shared:testAndroidHostTest`
-- Desktop tests: `./gradlew :app:shared:jvmTest`
-- Server tests: `./gradlew :server:test`
-- iOS tests: `./gradlew :app:shared:iosSimulatorArm64Test`
-
----
-
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+## Tech Stack & Architecture
+- **Language & UI:** Kotlin, Kotlin Multiplatform (KMP), Compose Multiplatform
+- **Local Persistence:** Room 3 (Offline-First)
+- **Backend & Auth:** Firebase Authentication & Cloud Firestore
+- **Monetization:** Google AdMob
+- **Architecture:** MVVM, Clean Architecture, Repository Pattern (Single Source of Truth)
